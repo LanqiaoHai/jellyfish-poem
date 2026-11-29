@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef5f3">
+<title>一条河 · 诗歌水母</title>
+<style>
+/* Every poem character retains its identity through formation and swimming.
+   Interface, artwork, background cropping and the collection work offline. */
+:root{color-scheme:dark;--color-top:#080d1b;--color-bottom:#010309;--color-panel:#0a111e;--color-raised:#122034;--color-ink:#e8f5ff;--color-muted:#9bafc4;--color-subtle:#778ca6;--color-rule:#364c67;--color-accent:#afd9ff;--color-glow:#65baff;--color-focus:#c1e5ff;--color-error:#ff9eba;--font-body:"Microsoft YaHei","PingFang SC",sans-serif;--font-display:"Songti SC","SimSun",serif;--font-mono:"Microsoft YaHei","PingFang SC",sans-serif;--font-art:"Microsoft YaHei","PingFang SC",sans-serif;--space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:32px;--space-2xl:40px;--space-3xl:64px;--control-size:44px;--radius-sm:5px;--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.7,0,.84,0);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-micro:120ms;--dur-short:220ms;--dur-long:420ms}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:clip}body{font-family:var(--font-body);color:var(--color-ink);background:var(--color-bottom);font-size:14px}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer;white-space:nowrap}button:disabled,input:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}button,input,textarea,summary{outline:2px solid transparent;outline-offset:2px}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:var(--color-focus)}button{transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),transform var(--dur-micro) var(--ease-out)}button:active{transform:translateY(1px)}
+.workspace{height:100dvh;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) 304px;background:linear-gradient(160deg,var(--color-top),var(--color-bottom) 80%)}.workspace.panel-closed{grid-template-columns:minmax(0,1fr) 0}.ocean{position:relative;min-width:0;overflow:clip;display:flex;align-items:center;justify-content:center}.art{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;aspect-ratio:18/25}.masthead{position:absolute;z-index:1;left:40px;top:32px;pointer-events:none}.eyebrow{font:10px var(--font-mono);letter-spacing:.16em;color:var(--color-muted);margin:0 0 var(--space-sm)}.masthead h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;letter-spacing:.2em}.masthead .subtitle{color:var(--color-muted);font-size:11px;letter-spacing:.12em;margin-top:var(--space-xs)}.stage-number{position:absolute;right:32px;top:32px;font:10px var(--font-mono);color:var(--color-subtle);letter-spacing:.08em}.stage-footer{position:absolute;left:40px;right:32px;bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-md)}.quiet{font-size:11px;line-height:1.8;letter-spacing:.08em;color:var(--color-muted);margin:0}.toolbar{display:flex;align-items:center;gap:var(--space-xs)}.tool{min-height:var(--control-size);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);border:1px solid var(--color-rule);background:var(--color-panel);border-radius:var(--radius-sm);padding:var(--space-xs) var(--space-sm);font-size:11px}.tool:hover,.icon-button:hover{background:var(--color-raised);color:var(--color-focus)}.tool svg,.icon-button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.open-panel{display:none;position:absolute;right:24px;top:64px;z-index:3}.panel-closed .open-panel{display:inline-flex}
+.panel{min-width:0;background:var(--color-panel);color:var(--color-ink);border-left:1px solid var(--color-rule);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--color-rule) var(--color-panel)}.panel-closed .panel{visibility:hidden;overflow:hidden}.panel-inner{width:303px;padding:var(--space-xl) var(--space-lg) var(--space-lg)}.panel-head{display:flex;justify-content:space-between;align-items:center}.panel-head h2{font-size:14px;font-weight:700;margin:0;letter-spacing:.08em}.icon-button{min-width:var(--control-size);min-height:var(--control-size);padding:var(--space-xs);border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);color:var(--color-muted)}.panel-intro{color:var(--color-muted);font-size:11px;line-height:1.9;margin:var(--space-md) 0 var(--space-lg)}.section{border-top:1px solid var(--color-rule);padding-top:var(--space-lg);margin-top:var(--space-lg)}.section-title{display:flex;gap:var(--space-xs);align-items:center;margin:0 0 var(--space-lg);font-size:11px;font-weight:400;letter-spacing:.08em}.section-title span{font:10px var(--font-mono);color:var(--color-subtle)}.control{display:block;margin-bottom:var(--space-md)}.control-line{display:flex;justify-content:space-between;gap:var(--space-xs);align-items:center;margin-bottom:var(--space-xs);font-size:11px;color:var(--color-muted)}output{font:11px var(--font-mono);color:var(--color-ink);font-variant-numeric:tabular-nums}input[type=range]{display:block;appearance:none;width:100%;height:var(--control-size);margin:calc(var(--space-md) * -1) 0;background:transparent;cursor:pointer;touch-action:pan-y}input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(to right,var(--color-accent) var(--fill),var(--color-rule) var(--fill))}input[type=range]::-webkit-slider-thumb{appearance:none;height:12px;width:12px;border-radius:50%;margin-top:-5px;background:var(--color-focus)}input[type=range]::-moz-range-track{height:2px;background:var(--color-rule)}input[type=range]::-moz-range-progress{height:2px;background:var(--color-accent)}input[type=range]::-moz-range-thumb{height:12px;width:12px;border:0;border-radius:50%;background:var(--color-focus)}.note{font-size:10px;line-height:1.8;color:var(--color-muted);margin:0}.ratio{display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);margin:0 0 var(--space-md)}.link-button{min-height:var(--control-size);font-size:10px;color:var(--color-accent);background:none;border:0;padding:var(--space-2xs) 0}.link-button:hover{color:var(--color-ink)}details summary{min-height:var(--control-size);cursor:pointer;font-size:12px;list-style:none;display:flex;align-items:center;justify-content:space-between}details summary::-webkit-details-marker{display:none}details summary::after{content:'＋';font-size:15px;color:var(--color-muted)}details[open] summary::after{content:'−'}.editor{padding-top:var(--space-md)}.text-label{display:block;font-size:11px;color:var(--color-muted);line-height:1.8;margin-bottom:var(--space-md)}textarea{display:block;resize:vertical;width:100%;min-height:96px;margin-top:var(--space-xs);padding:var(--space-sm);color:var(--color-ink);background:var(--color-bottom);border:1px solid var(--color-rule);border-radius:var(--radius-sm);font-size:11px;line-height:1.9}textarea:hover{background:var(--color-raised)}textarea:focus-visible{border-color:var(--color-accent)}.wide{width:100%;min-height:var(--control-size)}.apply{margin-top:var(--space-md);background:var(--color-raised);border-color:var(--color-accent);color:var(--color-focus)}.status{min-height:18px;font-size:10px;color:var(--color-focus);line-height:1.8;margin:var(--space-sm) 0 0}.status.error{color:var(--color-error)}.panel-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:var(--space-lg);border-top:1px solid var(--color-rule);padding-top:var(--space-md)}.resolution{font:10px var(--font-mono);color:var(--color-subtle)}
+@media(min-width:1500px){.workspace{grid-template-columns:minmax(0,1fr) 328px}.panel-inner{width:327px;padding-left:32px;padding-right:32px}}
+@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr);min-height:0;height:100dvh}.panel{position:absolute;z-index:5;right:0;top:0;width:min(304px,100%);height:100dvh;box-shadow:-20px 0 60px var(--color-bottom)}.panel-inner{width:100%;padding:var(--space-lg)}.panel-closed .panel{display:none}.masthead{left:24px;top:24px}.masthead h1{font-size:22px}.stage-number{right:24px;top:24px}.stage-footer{left:24px;right:24px;bottom:20px;align-items:center}.quiet{font-size:10px}.tool{padding:var(--space-xs)}.tool .optional{display:none}.art{width:100%;height:100%;object-fit:contain}.open-panel{top:54px}.eyebrow{font-size:9px}}
+@media(max-width:360px){.masthead{left:18px}.stage-footer{left:18px;right:18px}.quiet{letter-spacing:0}.toolbar{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms!important;animation-iteration-count:1!important;transition-duration:150ms!important}}
+/* Quiet portrait framing: the canvas is the subject; interface chrome stays peripheral. */
+.masthead,.stage-number,.quiet{display:none}
+.stage-footer{justify-content:flex-end;bottom:22px}
+.stage-footer .tool{background:transparent;border-color:transparent;color:var(--color-muted)}
+.stage-footer .tool:hover{background:var(--color-panel);color:var(--color-focus)}
+.open-panel{top:24px;background:transparent;border-color:transparent;color:var(--color-muted)}
+.open-panel:hover{background:var(--color-panel)}
+[hidden]{display:none!important}
+.story-caption{position:absolute;z-index:2;top:32px;left:32px;right:32px;display:flex;align-items:center;gap:var(--space-sm);pointer-events:none;color:var(--color-muted);font-size:11px;letter-spacing:.08em}
+.story-caption p{margin:0;line-height:1.6}.story-track{width:52px;height:2px;background:var(--color-rule);overflow:clip}.story-track span{display:block;width:100%;height:100%;background:var(--color-accent);transform:scaleX(0);transform-origin:left}
+.story-controls{position:absolute;z-index:2;bottom:22px;left:32px;display:flex;align-items:center;justify-content:flex-start;gap:var(--space-sm)}
+.story-main{padding-inline:var(--space-lg);font-size:12px;border-color:var(--color-accent);color:var(--color-accent);background:var(--color-panel)}
+.story-secondary{font-size:11px;color:var(--color-muted);background:transparent;border:0;min-height:44px;padding:var(--space-xs) var(--space-sm)}
+.poem-editor{min-height:340px;font-size:12px;line-height:1.85}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:clip;clip-path:inset(50%);white-space:pre-wrap;border:0}
+@media(max-width:760px){.story-caption{top:28px;left:24px;right:110px}.story-controls{left:24px;gap:var(--space-2xs)}.story-main{font-size:12px;padding-inline:var(--space-md)}.story-secondary{padding-inline:var(--space-xs)}.poem-editor{font-size:16px}}
+@media(max-width:360px){.story-controls{left:18px}}
+/* Artwork colours are independent of the controls, so every colour remains editable. */
+body{background:var(--art-bottom,var(--color-bottom))}.workspace{background:linear-gradient(160deg,var(--art-top,var(--color-top)),var(--art-bottom,var(--color-bottom)) 80%)}
+.color-control{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-bottom:var(--space-xs);font-size:11px;color:var(--color-muted)}
+.color-fields{display:flex;align-items:center;gap:var(--space-xs)}input[type=color]{appearance:none;width:44px;height:44px;padding:8px;border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-bottom);cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:2px}input[type=color]::-moz-color-swatch{border:0;border-radius:2px}
+.color-hex{width:90px;min-height:44px;padding:var(--space-xs);border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-bottom);color:var(--color-ink);font-size:11px;font-variant-numeric:tabular-nums}.color-hex[aria-invalid=true]{border-color:var(--color-error)}
+.background-actions{display:flex;gap:var(--space-xs);margin:var(--space-md) 0 var(--space-sm)}.background-actions .tool{flex:1}.background-preview{display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md)}.background-preview img{width:40px;height:56px;object-fit:cover;border:1px solid var(--color-rule);border-radius:var(--radius-sm)}.background-preview p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--color-muted)}.appearance-status{margin-bottom:var(--space-sm)}.image-shade{margin-top:var(--space-md)}
+.custom-backdrop .open-panel,.custom-backdrop .story-secondary,.custom-backdrop .stage-footer .tool{background:var(--color-panel)}.custom-backdrop #storyStatus:not(:empty){background:var(--color-panel);padding:var(--space-2xs) var(--space-xs);border-radius:var(--radius-sm)}
+.crop-dialog{color:var(--color-ink);background:var(--color-panel);border:1px solid var(--color-rule);border-radius:var(--radius-sm);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:var(--space-lg);overflow:auto}.crop-dialog::backdrop{background:rgba(1,3,9,.84)}.crop-dialog h2{font-size:16px;font-weight:500;margin:0 0 var(--space-xs)}.crop-dialog .note{margin-bottom:var(--space-md)}.crop-preview-wrap{display:flex;justify-content:center;background:var(--color-bottom);border:1px solid var(--color-rule);overflow:hidden;margin-bottom:var(--space-md)}.crop-preview{display:block;width:auto;height:min(48dvh,440px);max-width:100%;aspect-ratio:18/25;object-fit:contain;touch-action:none;cursor:grab}.crop-preview:active{cursor:grabbing}.crop-preview:focus-visible{outline-offset:-3px}.crop-zoom{margin-bottom:var(--space-xs)}.crop-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-sm)}.crop-actions .apply{margin:0}.crop-actions .link-button{margin-right:auto}
+@media(max-width:400px){.crop-dialog{padding:var(--space-md)}.crop-preview{height:min(43dvh,360px)}.crop-actions .tool{padding-inline:var(--space-sm)}}
+.field{display:block;width:100%;min-height:44px;border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:var(--color-bottom);color:var(--color-ink);padding:var(--space-xs) var(--space-sm);font-size:12px}.field-label{display:block;font-size:11px;color:var(--color-muted);margin:var(--space-sm) 0 var(--space-xs)}select{font:inherit;color:inherit;max-width:100%}.collection-buttons{display:flex;gap:var(--space-xs);margin-top:var(--space-sm)}.collection-buttons .tool{flex:1;padding-inline:var(--space-xs)}
+.library-dialog{width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:var(--space-lg);background:var(--color-panel);color:var(--color-ink);border:1px solid var(--color-rule);border-radius:var(--radius-sm);overflow:auto}.library-dialog::backdrop{background:rgba(1,3,9,.84)}.library-head{display:flex;justify-content:space-between;align-items:center}.library-head h2{margin:0;font-size:18px;font-weight:500}.library-filter,.folder-create{display:flex;gap:var(--space-xs);align-items:center;margin-top:var(--space-md)}.library-filter label{font-size:11px;color:var(--color-muted)}.library-filter select{flex:1}.folder-create .field{flex:1;min-width:0}.library-tools{display:flex;gap:var(--space-xs);flex-wrap:wrap;margin:var(--space-md) 0}.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-md);margin-top:var(--space-md)}.work-card{min-width:0;border:1px solid var(--color-rule);border-radius:var(--radius-sm);padding:var(--space-sm);background:var(--color-bottom)}.work-card img{display:block;width:100%;height:170px;object-fit:contain;background:var(--color-bottom);margin-bottom:var(--space-xs)}.work-card .field{font-size:12px;padding-inline:var(--space-xs)}.work-meta{color:var(--color-muted);font-size:10px;line-height:1.8;margin:var(--space-xs) 0}.work-actions{display:flex;gap:var(--space-2xs);margin-top:var(--space-xs)}.work-actions .tool{flex:1;padding-inline:var(--space-xs);font-size:10px}.work-empty{grid-column:1/-1;color:var(--color-muted);padding:var(--space-xl) 0;font-size:12px;line-height:1.8}.library-footnote{color:var(--color-muted);font-size:10px;line-height:1.8;margin:var(--space-lg) 0 0}
+@media(max-width:400px){.library-dialog{padding:var(--space-md)}.work-grid{grid-template-columns:1fr}.folder-create{flex-wrap:wrap}}
+
+/* Hallmark · macrostructure: ocean atelier · tone: playful, tactile · custom sea-salt theme
+   pre-emit critique: P4 H4 E4 S5 R4 V4 */
+:root{color-scheme:light;--color-panel:#f2f6f1;--color-raised:#dfeee9;--color-bottom:#e9f1ed;--color-ink:#244e5b;--color-muted:#4d7480;--color-subtle:#66838b;--color-rule:#b9d1cf;--color-accent:#2a7489;--color-focus:#135f79;--color-error:#a34450;--sea-paper:#f2f6f1;--sea-wash:#d9ebe8;--sea-foam:#f8fbf5;--sea-ink:#244e5b;--sea-line:#a5c9d0;--jelly-fill:#b9e4ed;--jelly-edge:#529cb3;--jelly-light:#eefbf7;--sea-shadow:#163c4933;--sea-night:#080d1b;--radius-sm:10px}
+body{background:var(--sea-wash);color:var(--sea-ink)}
+.workspace{grid-template-columns:minmax(0,1fr) 368px;background:var(--sea-wash);min-height:600px}
+.workspace.panel-closed{grid-template-columns:minmax(0,1fr) 0}
+.ocean{background:radial-gradient(ellipse at 0 85%,var(--sea-foam),transparent 65%),repeating-linear-gradient(173deg,transparent 0 27px,color-mix(in srgb,var(--sea-line) 15%,transparent) 28px,transparent 29px 56px);padding:48px 24px 72px}
+.art{height:100%;max-width:100%;border-radius:150px 150px 14px 14px;box-shadow:0 12px 42px var(--sea-shadow);background:var(--sea-night)}
+
+
+.panel{background:var(--sea-paper);border-left:0;box-shadow:-8px 0 30px var(--sea-shadow)}
+.panel-inner{width:100%;padding:28px 28px 32px}
+.panel-head h2{font:400 26px var(--font-display);letter-spacing:.12em}
+.panel-head{gap:12px}.panel-intro{font-size:12px;line-height:1.9;margin:12px 0 24px}
+.panel-intro::after{content:'';display:block;height:12px;margin-top:20px;background:radial-gradient(ellipse at 50% 100%,transparent 62%,var(--sea-line) 64% 68%,transparent 70%) 0 0/32px 12px repeat-x}
+.section{border-top:0;padding-top:12px;margin-top:20px}.section-title{font:400 19px var(--font-display);letter-spacing:.10em;margin-bottom:20px;color:var(--sea-ink)}
+.section-title span{display:none}.control{margin-bottom:20px}.control-line{font-size:13px;margin-bottom:0;color:var(--sea-ink)}
+output{font-size:12px;color:var(--color-focus);font-variant-numeric:tabular-nums}
+.jelly-slider{position:relative;display:block;height:58px;isolation:isolate;border-radius:10px;touch-action:pan-y}
+.jelly-slider svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.jelly-slider input[type=range]{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;opacity:.001;z-index:2;cursor:ew-resize;touch-action:none}
+.jelly-slider:focus-within{outline:2px solid var(--color-focus);outline-offset:3px}
+.jelly-slider:hover{background:color-mix(in srgb,var(--sea-wash) 40%,transparent)}
+.jelly-slider:has(input:disabled){opacity:.4}.jelly-slider:has(input:disabled) input{cursor:not-allowed}
+.jelly-cap{fill:var(--jelly-fill);stroke:var(--jelly-edge);stroke-width:1.1}.jelly-rib{fill:none;stroke:var(--jelly-light);stroke-width:1.5;stroke-linecap:round}
+.jelly-thread{fill:none;stroke:var(--jelly-edge);stroke-width:1.05;stroke-linecap:round}.jelly-thread:nth-child(even){stroke:var(--sea-line)}
+.jelly-slider:active .jelly-cap{fill:color-mix(in srgb,var(--jelly-fill) 70%,var(--jelly-light))}
+.jelly-guide{font-size:11px;line-height:1.9;color:var(--color-muted);margin:0 0 20px}
+.field,.color-hex,textarea{background:var(--sea-foam);border-color:var(--color-rule);color:var(--sea-ink)}
+.field{font-size:13px}.field-label,.text-label{font-size:12px}.color-control{font-size:12px;margin-bottom:12px}.color-hex{background:transparent;width:86px}
+input[type=color]{background:var(--sea-foam);border-radius:50%}.tool{border-radius:22px;background:var(--sea-foam);border-color:var(--sea-line);font-size:12px;min-height:44px}
+.apply,.story-main{background:var(--color-accent);border-color:var(--color-accent);color:var(--sea-foam)}
+.tool:hover{background:var(--color-raised);color:var(--sea-ink)}.story-main:hover,.apply:hover{background:var(--color-focus);color:var(--sea-foam)}
+.icon-button{border-radius:50%}.link-button{font-size:11px}.note,.status{font-size:11px;line-height:1.9}
+.open-panel{right:24px;top:62px;background:var(--sea-paper);border:1px solid var(--sea-line)}
+.story-controls{left:28px;bottom:16px;gap:4px}.story-secondary{color:var(--sea-ink);font-size:12px}
+.stage-footer{right:28px;bottom:16px;left:auto}.stage-footer .tool{color:var(--sea-ink);background:transparent}
+.story-caption{top:70px;left:50%;transform:translateX(-50%);right:auto;width:max-content;max-width:70%;color:var(--jelly-light);font-size:10px}
+.custom-backdrop .open-panel,.custom-backdrop .story-secondary,.custom-backdrop .stage-footer .tool{background:var(--sea-paper)}
+.crop-dialog,.library-dialog{border:0;border-radius:24px;background:var(--sea-paper);box-shadow:0 24px 80px var(--sea-shadow)}
+.crop-dialog::backdrop,.library-dialog::backdrop{background:color-mix(in srgb,var(--sea-ink) 65%,transparent)}
+.crop-preview-wrap,.work-card img{background:var(--sea-wash)}.work-card{border:0;background:var(--sea-foam);border-radius:16px}
+.ratio{margin-bottom:16px}.panel-bottom{margin-top:28px}.collection-buttons .apply{margin-top:0}
+@media(min-width:1500px){.workspace{grid-template-columns:minmax(0,1fr) 392px}.panel-inner{width:100%;padding:32px}}
+@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr);min-height:0}.panel{width:min(368px,calc(100% - 16px));height:calc(100dvh - 16px);top:8px;right:8px;border-radius:24px;z-index:5}.panel-inner{width:100%;padding:24px}.ocean{padding:58px 16px 108px}.art{border-radius:110px 110px 12px 12px;height:100%;width:100%;object-fit:contain;background:transparent;box-shadow:none}.ocean::before{left:20px;top:20px}.ocean::after{right:20px;top:25px}.open-panel{top:60px;right:20px}.story-controls{left:16px;bottom:60px}.stage-footer{bottom:12px;right:16px}.story-caption{top:76px;max-width:70%;font-size:10px}.color-fields{gap:4px}.color-hex{width:80px}.panel-head h2{font-size:24px}.folder-create{flex-wrap:wrap}.work-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.jelly-slider *{transition:none!important}}
+
+.panel details>summary{font:400 19px var(--font-display);letter-spacing:.1em;color:var(--sea-ink);padding-bottom:12px}.panel details[open]>summary{margin-bottom:16px}
+/* Plain rectangular stage and deliberately quiet chrome. */
+.ocean{padding:0;background:var(--art-top,var(--sea-paper))}.ocean::before,.ocean::after{content:none;display:none}
+.art{border-radius:0;box-shadow:none;background:transparent;height:100%;max-width:100%;width:auto}
+.story-caption{display:none}.story-controls{left:20px;bottom:16px;gap:8px}.stage-footer{right:20px;bottom:16px}
+.symbol-button,.story-controls .symbol-button{width:44px;min-width:44px;min-height:44px;padding:10px;font-size:26px;line-height:1}
+.symbol-button svg,.toolbar .tool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.story-main{background:transparent;border:0;color:var(--sea-ink)}.story-main:hover{background:var(--color-raised);color:var(--sea-ink)}
+.panel-head h2{font-size:22px;letter-spacing:.06em}.panel-head{margin-bottom:24px}.panel-intro,.jelly-guide,.panel p.note{display:none}
+.jelly-cap{fill:var(--jelly-fill);stroke-width:1.1}.jelly-rib{stroke:var(--jelly-light);stroke-width:1.2}.jelly-thread{stroke-width:1;stroke:var(--jelly-edge)}.jelly-thread:nth-child(even){stroke:var(--jelly-edge)}
+.panel #applyText{width:100%}
+@media(max-width:760px){.ocean{padding:0}.art{width:100%;height:100%;border-radius:0;box-shadow:none}.story-controls{left:16px;bottom:16px}.stage-footer{right:16px;bottom:16px}.open-panel{top:16px;right:16px}}
+/* One type family and a quieter, five-strand control silhouette. */
+:root{--font-display:"Microsoft YaHei","PingFang SC",sans-serif;--font-mono:"Microsoft YaHei","PingFang SC",sans-serif;--bubble-ink:#78b5c3}
+button,input,select,textarea,output,summary,h2,h3{font-family:var(--font-body)}
+.panel-head h2{font-family:var(--font-body);font-size:20px;font-weight:600;letter-spacing:0;line-height:1.5}
+.section-title,.panel details>summary{font-family:var(--font-body);font-size:14px;font-weight:500;letter-spacing:0;line-height:1.6}
+.control-line,.color-control,.field-label,.library-filter label{font-size:13px;letter-spacing:0;line-height:1.6}
+.control-line output{font-family:var(--font-body);font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
+.jelly-slider{height:60px}.jelly-thread.jelly-fine{stroke-width:.85;opacity:.8}.jelly-thread.jelly-arm{stroke-width:1.9;opacity:.5}
+.jelly-rib{stroke-width:1.1;opacity:.8}
+.jelly-bubble{pointer-events:none;position:absolute;z-index:3;left:var(--bubble-left);top:var(--bubble-top);width:var(--bubble-size);height:var(--bubble-size);border:1px solid var(--bubble-ink);border-radius:50%;animation:jelly-bubble-rise 1s var(--ease-out) both}
+@keyframes jelly-bubble-rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.6}100%{transform:translate(var(--bubble-drift),-22px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.jelly-bubble{display:none;animation:none}}
+</style>
+</head>
+<body>
+<main class="workspace" id="workspace">
+  <section class="ocean" aria-label="文字水母动画">
+    <div class="story-caption"><div class="story-track" id="storyTrack" hidden><span id="storyProgress"></span></div><p id="storyStatus" role="status" aria-live="polite"></p></div>
+    <canvas class="art" id="canvas" width="720" height="1000" role="img" aria-label="完整诗歌，点击让诗游起来后，诗里的每一个字符将汇成三维水母。" aria-describedby="poemTranscript">你的浏览器需要支持 Canvas 2D。</canvas>
+    <p class="sr-only" id="poemTranscript"></p>
+    <div class="story-controls"><button class="tool story-main symbol-button" id="morphPoem" aria-label="让诗歌成形" title="让诗歌成形"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg></button><button class="story-secondary symbol-button" id="readPoem" aria-label="回到诗页" title="回到诗页" hidden>＋</button><button class="story-secondary symbol-button" id="replayPoem" aria-label="重播" title="重播" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 7a6.5 6.5 0 1 0 0 7M16 3v5h-5"/></svg></button></div>
+    <button class="tool open-panel" id="openPanel" aria-controls="panel" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v4M13 8v4M8 13v4"/></svg>调参</button>
+    <footer class="stage-footer"><p class="quiet">一条河和大地一样辽阔。<br><span id="motionLabel">一个呼吸，三秒钟。</span></p><div class="toolbar"><button class="tool" id="pause" aria-label="暂停动画"><svg id="pauseIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><span class="sr-only" id="pauseLabel">暂停</span></button><button class="tool symbol-button" id="export" aria-label="保存图片" title="保存图片"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 13v4h12v-4"/></svg></button></div></footer>
+  </section>
+  <aside class="panel" id="panel" aria-label="水母调参面板"><div class="panel-inner">
+    <div class="panel-head"><h2>水母诗歌生成器</h2><button class="icon-button" id="closePanel" aria-label="收起调参面板" aria-controls="panel" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5M17 4v12"/></svg></button></div>
+
+<section class="section"><h3 class="section-title">形状</h3>
+      <label class="control"><span class="control-line"><span>伞宽</span><output for="domeWidth"></output></span><input type="range" id="domeWidth" min="260" max="460" step="2"></label>
+      <label class="control"><span class="control-line"><span>伞高</span><output for="domeHeight"></output></span><input type="range" id="domeHeight" min="80" max="340" step="2"></label>
+      <div class="ratio"><span class="note" id="ratioText"></span><button class="link-button" id="roundDome">恢复 2 : 3 圆顶</button></div>
+      <label class="control"><span class="control-line"><span>触手长度</span><output for="tentacleLength"></output></span><input type="range" id="tentacleLength" min="220" max="450" step="2"></label>
+      <div class="ratio"><span class="note">视图 <output id="viewScale"></output></span><button class="link-button" id="fitCanvas">适应画布</button></div>
+      <p class="note">调形态时保持视图比例；接近画布边界时才重新适配。</p>
+    </section><section class="section"><h3 class="section-title">节奏</h3>
+      <label class="control"><span class="control-line"><span>上冲幅度</span><output for="surge"></output></span><input type="range" id="surge" min="0" max="70" step="1"></label>
+      <label class="control"><span class="control-line"><span>旋转速度</span><output for="rotationSpeed"></output></span><input type="range" id="rotationSpeed" min="0" max="24" step="0.5"></label>
+      <label class="control"><span class="control-line"><span>脉动周期</span><output for="period"></output></span><input type="range" id="period" min="1.5" max="7" step="0.1"></label>
+    </section><details class="section"><summary >模样</summary>
+      <label class="control"><span class="control-line"><span>诗页字号</span><output for="poemFont"></output></span><input type="range" id="poemFont" min="14" max="28" step="1"></label>
+      <label class="control"><span class="control-line"><span>伞字号</span><output for="domeFont"></output></span><input type="range" id="domeFont" min="9" max="24" step="1"></label>
+      <label class="control"><span class="control-line"><span>触手字号</span><output for="tentacleFont"></output></span><input type="range" id="tentacleFont" min="8" max="22" step="1"></label>
+      <p class="note">字号不改变字数；诗页会在画布内自动排版。</p>
+    </details><details class="section" aria-labelledby="appearanceTitle"><summary  id="appearanceTitle">颜色</summary>
+      <div class="color-control"><label for="backgroundTop">背景上方</label><span class="color-fields"><input type="color" id="backgroundTop" value="#080d1b" aria-label="选择背景上方颜色"><input class="color-hex" id="backgroundTopHex" type="text" value="#080d1b" maxlength="7" spellcheck="false" aria-label="背景上方十六进制色值"></span></div>
+      <div class="color-control"><label for="backgroundBottom">背景下方</label><span class="color-fields"><input type="color" id="backgroundBottom" value="#010309" aria-label="选择背景下方颜色"><input class="color-hex" id="backgroundBottomHex" type="text" value="#010309" maxlength="7" spellcheck="false" aria-label="背景下方十六进制色值"></span></div>
+      <div class="color-control"><label for="textColor" id="textColorLabel">文字颜色</label><span class="color-fields"><input type="color" id="textColor" value="#afd9ff" aria-label="选择诗歌与水母的文字主色"><input class="color-hex" id="textColorHex" type="text" value="#afd9ff" maxlength="7" spellcheck="false" aria-label="文字十六进制色值"></span></div>
+      <div class="background-actions"><button class="tool" id="uploadBackground"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1"/><circle cx="7" cy="7" r="1"/><path d="m3 14 4-4 3 3 3-5 4 6"/></svg><span id="uploadBackgroundLabel">上传背景图</span></button><button class="tool" id="removeBackground" hidden>移除图片</button></div>
+      <input type="file" id="backgroundFile" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+      <div class="background-preview" id="backgroundPreview" hidden><img id="backgroundThumb" alt="已应用的背景图缩略图"><p id="backgroundName"></p></div>
+      <div id="imageShadeWrap" class="image-shade" hidden><label class="control"><span class="control-line"><span>图片压暗</span><output for="imageShade" id="imageShadeValue"></output></span><input type="range" id="imageShade" min="0" max="85" step="1"></label></div>
+      <p class="note">先裁剪，再应用；图片仅在本机处理。<br><span id="backgroundHint">背景上下色相同，即为纯色背景。</span></p>
+      <p class="status appearance-status" id="appearanceStatus" role="status" aria-live="polite"></p>
+    </details><details class="section" aria-labelledby="collectionTitle"><summary  id="collectionTitle">保存</summary>
+      <label class="field-label" for="workTitle">作品名称</label><input class="field" id="workTitle" type="text" maxlength="60" placeholder="给这只水母起个名字">
+      <label class="field-label" for="saveFolder">保存到文件夹</label><select class="field" id="saveFolder"><option value="default">我的水母</option></select>
+      <div class="collection-buttons"><button class="tool apply" id="saveWork">存为新水母</button><button class="tool" id="openLibrary">作品库</button></div>
+      <p class="status" id="workStatus" role="status" aria-live="polite"></p>
+      <p class="note">每次保存新增一份，已保存作品独立保留。</p>
+    </details>    <details class="section" id="textDetails"><summary>编辑</summary><div class="editor">
+      <label class="text-label" for="poemText">完整诗歌 · 保留原来的 14 行</label><textarea class="poem-editor" id="poemText" rows="14" spellcheck="false" aria-describedby="poemHelp status"></textarea>
+      <p class="note" id="poemHelp">每行 1–32 字符，全诗最多 320 字符。<br>前 4 行构成伞体；第 9–11 行构成口腕；其余 7 行构成长触手。标点保留，每个字符只用一次。</p>
+      <button class="tool wide apply symbol-button" id="applyText" aria-label="应用诗歌" title="应用诗歌"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg></button><p class="status" id="status" role="status" aria-live="polite"></p>
+    </div></details>
+    <div class="panel-bottom"><button class="link-button" id="reset">恢复</button></div>
+  </div></aside>
+</main>
+<dialog class="crop-dialog" id="cropDialog" aria-labelledby="cropTitle" aria-describedby="cropHelp">
+  <h2 id="cropTitle">裁剪背景图</h2>
+  <p class="note" id="cropHelp">拖动图片取景，滑动下方滑块缩放。<br>画面比例固定为 720 × 1000；方向键也可移动图片。</p>
+  <div class="crop-preview-wrap"><canvas class="crop-preview" id="cropCanvas" width="720" height="1000" tabindex="0" aria-label="背景图裁剪预览，可拖动图片或使用方向键调整取景"></canvas></div>
+  <label class="control crop-zoom"><span class="control-line"><span>缩放</span><output for="cropZoom" id="cropZoomValue">100%</output></span><input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1"></label>
+  <p class="status" id="cropStatus" role="status" aria-live="polite"></p>
+  <div class="crop-actions"><button class="link-button" id="cropReset">重新居中</button><button class="tool" id="cropCancel">取消</button><button class="tool apply" id="cropApply">应用背景</button></div>
+</dialog>
+<dialog class="library-dialog" id="libraryDialog" aria-labelledby="libraryTitle">
+  <div class="library-head"><h2 id="libraryTitle">我的水母</h2><button class="icon-button" id="closeLibrary" aria-label="关闭作品库">✕</button></div>
+  <div class="library-filter"><label for="libraryFolder">文件夹</label><select class="field" id="libraryFolder"><option value="all">全部作品</option></select></div>
+  <div class="folder-create"><input class="field" id="newFolderName" type="text" maxlength="40" aria-label="新文件夹名称" placeholder="新文件夹名称"><button class="tool" id="createFolder">新建文件夹</button></div>
+  <div class="library-tools"><button class="tool" id="downloadCurrentWork">下载当前作品</button><button class="tool" id="importWork">导入作品文件</button><button class="tool" id="recoverDraft" hidden>找回上次草稿</button></div>
+  <input type="file" id="workFile" accept=".json,application/json" hidden>
+  <p class="status" id="libraryStatus" role="status" aria-live="polite"></p>
+  <div class="work-grid" id="workGrid"></div>
+  <p class="library-footnote">作品库保存在当前浏览器本机，包含诗歌、参数、风格、配色和背景图。打开其他作品前，当前画面会暂存为可找回的草稿。下载作品文件可独立备份到电脑文件夹。</p>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  // A source character owns one stable id from the printed poem to the creature.
+  // Punctuation is part of the poem; no characters are repeated or discarded.
+  const DEFAULT_POEM = [
+    '我爱上这尘世纷纷扰扰的相遇',
+    '爱上不停重复俗气又沉重的春天',
+    '爱上这承受一切，又粉碎的决心',
+    '没有一条河流能够被完全遮蔽',
+    '那些深谙水性的人儿，是与一条河的全部签订了协议',
+    '——你，注定会遇见我，会着迷于岸边的火',
+    '会腾出一个手掌，把还有火星的灰烬接住',
+    '而我，也必沦陷为千万人为你歌颂的其中一个',
+    '把本就不多的归属感抛出去',
+    '一条河和大地一样辽阔',
+    '我不停战栗',
+    '生怕辜负这来之不易又微不足道的情谊',
+    '哦，我是说我的哀愁、绝望，甚至撕心裂肺',
+    '因为宽容了一条河,竟有了金黄的反光'
+  ];
+  const DEFAULT_PARAMS = {poemFont:24,domeFont:14,tentacleFont:12,domeWidth:372,domeHeight:248,tentacleLength:310,surge:46,rotationSpeed:9,period:3};
+  const DEFAULT_APPEARANCE = {backgroundTop:'#eef5f3',backgroundBottom:'#dcece9',textColor:'#315a6b',imageShade:30};
+  const UNITS = {poemFont:'px',domeFont:'px',tentacleFont:'px',domeWidth:'px',domeHeight:'px',tentacleLength:'px',surge:'px',rotationSpeed:'°/s',period:'s'};
+  const STORAGE_KEY = 'typographic-jellyfish-poem-v5';
+  const LEGACY_KEY = 'typographic-jellyfish-purple-v4';
+  const BACKGROUND_KEY = `${STORAGE_KEY}-background`;
+  const LIBRARY_KEY = 'poem-jellyfish-library-v1';
+  const W=720,H=1000,TAU=Math.PI*2;
+  const $=id=>document.getElementById(id);
+  const canvas=$('canvas'),ctx=canvas.getContext('2d');
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  const clean=s=>Array.from(String(s).replace(/\s/g,''));
+  const poemValid=lines=>{
+    if(!Array.isArray(lines)||lines.length!==14||lines.some(s=>typeof s!=='string'))return false;
+    const sizes=lines.map(s=>clean(s).length);
+    return sizes.every(n=>n>=1&&n<=32)&&sizes.slice(0,4).reduce((a,b)=>a+b,0)>=12&&sizes.reduce((a,b)=>a+b,0)<=320;
+  };
+  const hexColor=value=>typeof value==='string'&&/^#?[0-9a-f]{6}$/i.test(value.trim())?`#${value.trim().replace('#','').toLowerCase()}`:null;
+  let params=clone(DEFAULT_PARAMS),appearance=clone(DEFAULT_APPEARANCE),poemLines=clone(DEFAULT_POEM),saved=null,storageOK=true;
+  try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem(LEGACY_KEY));}catch(e){storageOK=false;}
+  if(saved){
+    for(const key of Object.keys(params)){const input=$(key),v=saved.params?.[key];if(typeof v==='number' && Number.isFinite(v))params[key]=Math.max(+input.min,Math.min(+input.max,v));}
+    if(poemValid(saved.poem))poemLines=saved.poem.map(s=>clean(s).join(''));
+  }
+  function validLook(value,fallback=DEFAULT_APPEARANCE){
+    const result=clone(fallback);for(const key of ['backgroundTop','backgroundBottom','textColor']){const next=hexColor(value?.[key]);if(next)result[key]=next;}
+    if(Number.isFinite(value?.imageShade))result.imageShade=Math.max(0,Math.min(85,value.imageShade));return result;
+  }
+  // Only compatibility reads remain for works saved with the retired renderer.
+  const retiredStyle=value=>value?.visualStyle==='ascii';
+  const textAppearance=value=>validLook(retiredStyle(value)?value.styleLooks?.text:value?.appearance);
+  appearance=textAppearance(saved);
+  // Upgrade only the former default dark backdrop; keep custom saved colours.
+  if(appearance.backgroundTop==='#080d1b'&&appearance.backgroundBottom==='#010309'){
+    appearance.backgroundTop=DEFAULT_APPEARANCE.backgroundTop;appearance.backgroundBottom=DEFAULT_APPEARANCE.backgroundBottom;
+    if(appearance.textColor==='#afd9ff')appearance.textColor=DEFAULT_APPEARANCE.textColor;
+  }
+  let selectedFolder=typeof saved?.selectedFolder==='string'?saved.selectedFolder:'default';
+  const palette=getComputedStyle(document.documentElement);
+  const color={top:palette.getPropertyValue('--color-top').trim(),bottom:palette.getPropertyValue('--color-bottom').trim(),accent:palette.getPropertyValue('--color-accent').trim(),glow:palette.getPropertyValue('--color-glow').trim(),font:palette.getPropertyValue('--font-art').trim()};
+  const glyphCache=new Map(),glowCache=new Map();
+  const ATTACHMENT_RADIUS_RATIO=.76;
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let domePoints=[],strands=[],sourceGlyphs=[],poemLayout=[],longestStrandSteps=22,time=.6,phase=.6/params.period,rotation=0,last=0,frame=0,paused=reducedMotion.matches;
+  let story={mode:'reading',elapsed:0,duration:6.4,from:null,replay:false,wait:0};
+  let dpr=1,saveTimer,renderCount=0,fitScale=1,view=null;
+  let backgroundImage=null,backgroundData='',backgroundName='',backgroundVersion=0,uploadSequence=0,cropSession=null,cropDrag=null,tintTimer=0;
+  let library=null,libraryPromise=null,libraryDB=null,libraryBusy=false,idSequence=0;
+  const mobile=matchMedia('(max-width:760px)');
+  function setPanel(open){$('workspace').classList.toggle('panel-closed',!open);$('panel').inert=!open;$('openPanel').setAttribute('aria-expanded',String(open));$('closePanel').setAttribute('aria-expanded',String(open));}
+  setPanel(!mobile.matches);
+  $('openPanel').onclick=()=>{setPanel(true);$('closePanel').focus();};
+  $('closePanel').onclick=()=>{setPanel(false);$('openPanel').focus();};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cropDialog').open&&!$('libraryDialog').open&&!$('workspace').classList.contains('panel-closed')){$('closePanel').click();}});
+  function message(content,error=false){$('status').textContent=content;$('status').classList.toggle('error',error);}
+  function appearanceMessage(content,error=false){$('appearanceStatus').textContent=content;$('appearanceStatus').classList.toggle('error',error);}
+  function persist(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({params,appearance,poem:poemLines,view,visualStyle:'text',selectedFolder}));storageOK=true;}catch(e){storageOK=false;appearanceMessage('本机存储不可用；当前改动只在本次打开期间有效。',true);}},180);}
+  function syncAppearance(){
+    color.top=appearance.backgroundTop;color.bottom=appearance.backgroundBottom;color.accent=appearance.textColor;
+    color.glow=appearance.textColor===DEFAULT_APPEARANCE.textColor?'#65baff':`#${appearance.textColor.slice(1).match(/../g).map(c=>Math.round(parseInt(c,16)**2/255).toString(16).padStart(2,'0')).join('')}`;
+    document.documentElement.style.setProperty('--art-top',color.top);document.documentElement.style.setProperty('--art-bottom',color.bottom);
+    for(const key of ['backgroundTop','backgroundBottom','textColor']){$(key).value=appearance[key];$(`${key}Hex`).value=appearance[key];$(`${key}Hex`).setAttribute('aria-invalid','false');}
+    const hasImage=!!backgroundImage;
+    const brightness=value=>{const rgb=value.slice(1).match(/../g).map(c=>parseInt(c,16)/255);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};
+    $('workspace').classList.toggle('custom-backdrop',hasImage||Math.max(brightness(color.top),brightness(color.bottom))>.35);
+    $('backgroundPreview').hidden=!hasImage;$('removeBackground').hidden=!hasImage;$('imageShadeWrap').hidden=!hasImage;
+    $('uploadBackgroundLabel').textContent=hasImage?'更换背景图':'上传背景图';$('backgroundName').textContent=backgroundName;
+    $('backgroundHint').textContent=hasImage?'当前使用背景图；移除图片后显示颜色背景。':'背景上下色相同，即为纯色背景。';
+    if(hasImage&&$('backgroundThumb').getAttribute('src')!==backgroundData)$('backgroundThumb').src=backgroundData;
+    if(!hasImage)$('backgroundThumb').removeAttribute('src');
+    $('imageShade').value=appearance.imageShade;$('imageShadeValue').textContent=`${appearance.imageShade}%`;
+    $('imageShade').style.setProperty('--fill',`${appearance.imageShade/85*100}%`);
+  }
+  function refreshGlyphs(){
+    glyphCache.clear();glowCache.clear();
+    for(const char of new Set(sourceGlyphs.map(p=>p.char))){glyphSprite(char);glowSprite(char);}
+  }
+  function setAppearanceColor(key,value){
+    const next=hexColor(value);
+    if(!next){$(`${key}Hex`).setAttribute('aria-invalid','true');appearanceMessage('请输入 6 位十六进制色值，例如 #afd9ff。',true);return;}
+    appearance[key]=next;syncAppearance();appearanceMessage('');
+    if(key==='textColor'){
+      // Colour-picker drags can emit many events; rebuild the cached ink once
+      // the selection settles rather than stalling every animation frame.
+      clearTimeout(tintTimer);tintTimer=setTimeout(()=>{tintTimer=0;refreshGlyphs();render();},70);
+    }else render();
+    persist();
+  }
+  function syncControls(){
+    for(const key of Object.keys(params)){
+      const input=$(key);input.value=params[key];
+      const value=Number(params[key].toFixed(key==='period'||key==='rotationSpeed'?1:0));
+      document.querySelector(`output[for="${key}"]`).textContent=`${value} ${UNITS[key]}`;
+      input.style.setProperty('--fill',`${(params[key]-input.min)/(input.max-input.min)*100}%`);
+    }
+    $('ratioText').textContent=`高 / 宽 = ${(params.domeHeight/params.domeWidth).toFixed(2)}`;
+    $('motionLabel').textContent=`一个呼吸，${Number(params.period.toFixed(1))} 秒钟。`;
+  }
+  function syncText(){ $('poemText').value=poemLines.join('\n');$('poemText').setAttribute('aria-invalid','false');$('poemTranscript').textContent=poemLines.join('\n'); }
+  function rebuildText(){
+    let id=0;
+    const lines=poemLines.map((line,lineIndex)=>clean(line).map((char,column)=>({id:id++,char,line:lineIndex,column})));
+    sourceGlyphs=lines.flat();
+    const body=lines.slice(0,4).flat(),weights=[5,10,15,20,25,30],latitudes=[.18,.43,.68,.93,1.18,1.43];
+    const counts=weights.map(w=>Math.floor(w/105*(body.length-6))+1);
+    for(let extra=body.length-counts.reduce((s,n)=>s+n,0),i=5;extra>0;extra--,i=(i+5)%6)counts[i]++;
+    let cursor=0;
+    domePoints=counts.flatMap((count,ring)=>Array.from({length:count},(_,column)=>({...body[cursor++],theta:latitudes[ring],angle:TAU*column/count+ring*.31,ring})));
+    longestStrandSteps=Math.max(1,...[4,5,6,7,11,12,13].map(line=>lines[line].length-1));
+    const build=(line,index,arm)=>({index,arm,phrase:poemLines[line],chars:lines[line].map(p=>p.char),ids:lines[line].map(p=>p.id),copies:1,
+      angle:arm?[2.45,1.55,.65][index]:TAU*index/7+.28,
+      // Unprinted root reserve + a common character pitch, independent of how
+      // many characters the line contains. Longer lines hang further down.
+      get length(){return (Math.max(1,this.chars.length-1)*strandPitch()+(this.arm?120:160))/params.tentacleLength;}});
+    strands=[...[4,5,6,7,11,12,13].map((line,i)=>build(line,i,false)),...[8,9,10].map((line,i)=>build(line,i,true))];
+    layoutPoem(lines);
+    refreshGlyphs();
+  }
+  function strandPitch(){return params.tentacleLength/longestStrandSteps;}
+  function glyphSprite(char){
+    if(glyphCache.has(char))return glyphCache.get(char);
+    const sprite=document.createElement('canvas');sprite.width=96;sprite.height=112;
+    const ink=sprite.getContext('2d');ink.font=`400 64px ${color.font}`;ink.fillStyle=color.accent;ink.textAlign='center';ink.textBaseline='middle';ink.fillText(char,48,56);
+    glyphCache.set(char,sprite);return sprite;
+  }
+  function glowSprite(char){
+    if(glowCache.has(char))return glowCache.get(char);
+    // Bake the small blue halo once. The live frame only composites images,
+    // keeping the crisp glyph separate from the soft light behind it.
+    const sprite=document.createElement('canvas');sprite.width=128;sprite.height=144;
+    const ink=sprite.getContext('2d');ink.font=`400 64px ${color.font}`;ink.fillStyle=color.glow;
+    ink.textAlign='center';ink.textBaseline='middle';ink.shadowColor=color.glow;ink.shadowBlur=16;ink.fillText(char,64,72);
+    glowCache.set(char,sprite);return sprite;
+  }
+  function layoutPoem(lines){
+    const rows=[],columns=Math.max(12,Math.min(22,Math.floor((W-110)/(params.poemFont*1.08))));
+    for(const line of lines){
+      let remaining=line.slice();
+      while(remaining.length){
+        let count=Math.min(columns,remaining.length);
+        if(remaining.length>columns){for(let i=columns-1;i>=8;i--)if(/[，,、；。]/.test(remaining[i].char)){count=i+1;break;}}
+        rows.push({glyphs:remaining.splice(0,count),line:line[0].line});
+      }
+    }
+    const font=Math.min(params.poemFont,690/(rows.length*1.55+1)),advance=font*1.08,lineHeight=font*1.58;
+    const longest=Math.max(...rows.map(r=>r.glyphs.length)),left=(W-longest*advance)/2+font/2;
+    const totalHeight=(rows.length-1)*lineHeight+28,top=450-totalHeight/2;
+    let gap=0;poemLayout=[];
+    rows.forEach((row,index)=>{
+      if(index&&rows[index-1].line!==row.line&&[4,8,11].includes(row.line))gap+=9;
+      row.glyphs.forEach((p,column)=>poemLayout.push({...p,x:left+column*advance,y:top+index*lineHeight+gap,z:0,size:font,alpha:1,glow:0,orientation:0,kind:'poem'}));
+    });
+    poemLayout.sort((a,b)=>a.id-b.id);
+  }
+  function contraction(cycles){
+    const p=(((cycles+.72)%1)+1)%1;
+    // A 16% power stroke followed by an 84% recovery: quick contraction,
+    // slow relaxation, with zero velocity at the join to avoid a hard snap.
+    return p<.16 ? .5-.5*Math.cos(Math.PI*p/.16) : .5+.5*Math.cos(Math.PI*(p-.16)/.84);
+  }
+  function elevation(t,cycles){return -params.surge*contraction(cycles)+4*Math.sin(t*.31);}
+  function strandStroke(cycles,u,arm=false){
+    // A contraction front travels down the strand, briefly gathers the tail,
+    // then releases it slowly. This envelope is distinct from the bell stroke:
+    // the tail finishes pulling in after the bell has already started opening.
+    const delay=.025+(arm?.13:.20)*u;
+    const p=((cycles+.72-delay)%1+1)%1;
+    if(p<.14)return .5-.5*Math.cos(Math.PI*p/.14);
+    if(p<.26)return 1;
+    if(p<.72)return .5+.5*Math.cos(Math.PI*(p-.26)/.46);
+    return 0;
+  }
+  function strandPath(strand,t,cycles,angle){
+    // The relaxed state fans out; the travelling power stroke gathers it toward
+    // the central axis. Arc-length integration keeps the broad bends continuous.
+    const segments=64,length=params.tentacleLength*strand.length,ds=length/segments;
+    const radius=params.domeWidth/2,a=strand.angle+angle,c=contraction(cycles);
+    const rimTheta=1.43;
+    const rimRadius=stroke=>radius*(1-.15*stroke)*Math.sin(rimTheta)*(1+.025*(1-stroke)*Math.sin(rimTheta)**8);
+    // Set the long tentacles slightly inside the bell, beneath its underside.
+    const rootRadius=strand.arm?radius*.23:rimRadius(c)*ATTACHMENT_RADIUS_RATIO;
+    const root={x:Math.cos(a)*rootRadius,y:strand.arm?8:-params.domeHeight*(1+.10*c)*Math.cos(rimTheta),z:Math.sin(a)*rootRadius};
+    const path=[root],dragTime=strand.arm?.36:.82;
+    const turnRate=params.rotationSpeed*Math.PI/180;
+    const driftNow=40*Math.sin(t*.18),liftNow=elevation(t,cycles);
+    let previousX=root.x,previousZ=root.z,previousStepX=0,previousStepZ=0;
+    for(let i=1;i<=segments;i++){
+      const u=i/segments,lag=dragTime*u,previousTime=t-lag;
+      const pull=strandStroke(cycles,u,strand.arm),relax=1-pull;
+      const bend=Math.min(1,u/.72),profile=bend*bend*(3-2*bend);
+      const fan=(length-(strand.arm?120:160))*(strand.arm?.05:.11);
+      // The power stroke mostly removes the relaxed outward fan. Its settled
+      // state hangs below the attachment, with only a very slight inward bias.
+      const gather=rootRadius*(strand.arm?.025:.035);
+      const radialOffset=(fan*relax-gather*pull)*profile;
+      const oldAngle=a-turnRate*lag;
+      const trailX=(Math.cos(oldAngle)-Math.cos(a))*rootRadius*u;
+      const trailZ=(Math.sin(oldAngle)-Math.sin(a))*rootRadius*u;
+      const driftTrail=(40*Math.sin(previousTime*.18)-driftNow)*u;
+      // Loose tips float on a broad S bend; active tips align with the stroke.
+      const flow=Math.sin(t*.69-u*3.6+strand.index*.31)+.2*Math.sin(t*.37-u*1.4);
+      const amplitude=(strand.arm?6:25)*(.18+.82*relax),envelope=u*u;
+      const tangential=amplitude*flow*envelope;
+      const heaveTrail=(elevation(previousTime,cycles-lag/params.period)-liftNow)*.10*u*u;
+      const desiredX=root.x+Math.cos(a)*radialOffset-Math.sin(a)*tangential+trailX+driftTrail;
+      const desiredZ=root.z+Math.sin(a)*radialOffset+Math.cos(a)*tangential+trailZ+heaveTrail;
+      let dx=desiredX-previousX,dz=desiredZ-previousZ;
+      previousX=desiredX;previousZ=desiredZ;
+      // Spread the travelling bend over adjacent segments rather than forming
+      // a sharp elbow at the contraction front, especially on short strands.
+      dx=previousStepX*.68+dx*.32;dz=previousStepZ*.68+dz*.32;
+      // Allow the relaxed fan to curve visibly while preventing foldbacks.
+      const horizontal=Math.hypot(dx,dz),limit=ds*(strand.arm?.55:.78);
+      if(horizontal>limit){dx*=limit/horizontal;dz*=limit/horizontal;}
+      const oldY=Math.sqrt(Math.max(0,ds*ds-previousStepX*previousStepX-previousStepZ*previousStepZ));
+      const nextY=Math.sqrt(Math.max(0,ds*ds-dx*dx-dz*dz));
+      const turn=Math.acos(Math.max(-1,Math.min(1,(previousStepX*dx+oldY*nextY+previousStepZ*dz)/(ds*ds))));
+      if(turn>.10){
+        const mix=.10/turn,denominator=Math.sin(turn);
+        const from=Math.sin((1-mix)*turn)/denominator,to=Math.sin(mix*turn)/denominator;
+        dx=previousStepX*from+dx*to;dz=previousStepZ*from+dz*to;
+      }
+      previousStepX=dx;previousStepZ=dz;
+      const p=path[path.length-1];
+      path.push({x:p.x+dx,y:p.y+Math.sqrt(Math.max(0,ds*ds-dx*dx-dz*dz)),z:p.z+dz});
+    }
+    return path;
+  }
+  function collect(t,cycles,angle,applyView=true){
+    const points=[],c=contraction(cycles),baseRadius=params.domeWidth/2,rx=baseRadius*(1-.15*c),height=params.domeHeight*(1+.10*c);
+    const driftPhase=t*.18,drift=40*Math.sin(driftPhase),tilt=.075*Math.cos(driftPhase)+.012*Math.sin(t*.51);
+    const lift=elevation(t,cycles),origin={x:360+drift,y:412+lift};
+    const ct=Math.cos(tilt),st=Math.sin(tilt),focal=780;
+    function project(x,y,z){
+      const xx=x*ct-y*st,yy=x*st+y*ct,scale=focal/(focal-z);
+      return{x:origin.x+xx*scale,y:origin.y+(yy+z*.14)*scale,z,scale};
+    }
+    function push(char,x,y,z,font,alpha,kind,orientation=0,id=null){
+      const screen=project(x,y,z);
+      const point={id,char,x:screen.x,y:screen.y,z,size:font*screen.scale,alpha,glow:1,kind,orientation:orientation+tilt+(/[—–―]/.test(char)?Math.PI/2:0)};
+      points.push(point);return point;
+    }
+    for(const p of domePoints){
+      const a=p.angle+angle,r=rx*Math.sin(p.theta)*(1+.025*(1-c)*Math.sin(p.theta)**8),z=Math.sin(a)*r;
+      const depth=(z/Math.max(rx,1)+1)/2,edge=p.ring/5;
+      const alpha=.10+.68*Math.max(0,Math.min(1,depth))**1.55+.15*edge;
+      push(p.char,Math.cos(a)*r,-height*Math.cos(p.theta),z,params.domeFont*(.90+.20*edge),alpha,'dome',.075*Math.cos(a),p.id);
+    }
+    const bellGlyphs=points.slice();
+    for(const strand of strands){
+      const a=strand.angle+angle,depth=(Math.sin(a)+1)/2;
+      const path=strandPath(strand,t,cycles,angle);
+      // Arc distance in screen space, with perspective factored out. Every
+      // strand uses the same pitch; a curve no longer squeezes its lettering.
+      const arc=[0],screenPath=path.map(p=>project(p.x,p.y,p.z));
+      for(let i=1;i<path.length;i++){
+        const p=screenPath[i-1],q=screenPath[i];
+        arc.push(arc[i-1]+Math.hypot(q.x-p.x,q.y-p.y)/((p.scale+q.scale)/2));
+      }
+      const totalArc=arc[arc.length-1],pitch=strandPitch();
+      const position=distance=>{
+        distance=Math.max(0,Math.min(totalArc,distance));
+        let lo=0,hi=arc.length-1;
+        while(hi-lo>1){const mid=(lo+hi)>>1;if(arc[mid]<distance)lo=mid;else hi=mid;}
+        const mix=(distance-arc[lo])/Math.max(.00001,arc[hi]-arc[lo]);
+        return {x:path[lo].x+(path[hi].x-path[lo].x)*mix,y:path[lo].y+(path[hi].y-path[lo].y)*mix,z:path[lo].z+(path[hi].z-path[lo].z)*mix,u:(lo+mix)/(path.length-1)};
+      };
+      // Reserve an invisible attachment segment. Its first printed character
+      // clears nearby bell glyphs in projected space, including front/back rows.
+      const clearsBell=distance=>{
+        const p=position(distance),screen=project(p.x,p.y,p.z),size=params.tentacleFont*screen.scale;
+        let boundary=-Infinity;
+        for(const q of bellGlyphs){
+          const outside=Math.max(0,Math.abs(screen.x-q.x)-(q.size+size)*.62);
+          boundary=Math.max(boundary,q.y+q.size*.58-outside*outside/24);
+        }
+        return screen.y-size*.58>=boundary+10;
+      };
+      let startDistance=Math.min(20,totalArc*.08);
+      if(!clearsBell(startDistance)){
+        let lo=startDistance,hi=Math.max(startDistance,totalArc-(strand.chars.length-1)*pitch);
+        for(let k=0;k<13;k++){const mid=(lo+hi)/2;if(clearsBell(mid))hi=mid;else lo=mid;}
+        startDistance=hi;
+      }
+      for(let j=0;j<strand.chars.length;j++){
+        const distance=startDistance+j*pitch,p=position(distance),u=p.u,ahead=position(distance+.5),behind=position(distance-.5);
+        const tangent=Math.max(-.18,Math.min(.18,-Math.atan2(ahead.x-behind.x,ahead.y-behind.y)));
+        const alpha=(.14+.73*depth**1.25)*(1-.38*u);
+        const point=push(strand.chars[j],p.x,p.y,p.z,params.tentacleFont*(strand.arm?.96:1),alpha,strand.arm?'arm':'tentacle',tangent,strand.ids[j]);
+        point.strand=strand.index;point.u=u;point.arc=distance;point.pitch=pitch;
+      }
+    }
+    points.sort((a,b)=>a.z-b.z);
+    if(!applyView)return points;
+    return points.map(p=>({...p,x:360+(p.x-360)*view.scale+view.x,y:412+(p.y-412)*view.scale+view.y,size:p.size*view.scale}));
+  }
+  function initialView(){
+    // Preserve the existing opening composition once, not on every render.
+    const scale=Math.min(1,560/(params.domeWidth*1.28),790/(params.domeHeight*1.08+params.surge+params.tentacleLength*1.45+40));
+    const top=412-(params.domeHeight*1.14+params.surge)*scale;
+    const bottom=412+(params.tentacleLength*1.45+40)*scale;
+    return{scale,x:0,y:Math.max(0,135-top)-Math.max(0,bottom-925)};
+  }
+  function syncView(){fitScale=view.scale;$('viewScale').textContent=`${Math.round(view.scale*100)}%`;}
+  function sceneBounds(){
+    const bounds={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
+    // Sample the stroke and a complete turn, rather than fitting only the
+    // current contracted pose and clipping the next relaxed pose.
+    for(let i=0;i<24;i++){
+      for(const p of collect(i*params.period/8,i/8,i*TAU/24,false)){
+        const pad=p.size*.75;
+        bounds.left=Math.min(bounds.left,p.x-pad);bounds.right=Math.max(bounds.right,p.x+pad);
+        bounds.top=Math.min(bounds.top,p.y-pad);bounds.bottom=Math.max(bounds.bottom,p.y+pad);
+      }
+    }
+    bounds.left-=44;bounds.right+=44;bounds.top-=16;bounds.bottom+=16;
+    return bounds;
+  }
+  function fitView(bounds=sceneBounds()){
+    const scale=Math.min(1,(W-96)/(bounds.right-bounds.left),(H-160)/(bounds.bottom-bounds.top));
+    view={scale,x:-((bounds.left+bounds.right)/2-360)*scale,y:88-((bounds.top+bounds.bottom)/2-412)*scale};
+    syncView();
+  }
+  function protectCanvas(){
+    const bounds=sceneBounds();
+    const left=360+(bounds.left-360)*view.scale+view.x,right=360+(bounds.right-360)*view.scale+view.x;
+    const top=412+(bounds.top-412)*view.scale+view.y,bottom=412+(bounds.bottom-412)*view.scale+view.y;
+    if(left<24||right>W-24||top<32||bottom>H-32){fitView(bounds);persist();render();}
+  }
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const ease=n=>{n=clamp(n);return n*n*n*(n*(n*6-15)+10);};
+  const lerp=(a,b,p)=>a+(b-a)*p;
+  function createTransitionPlan(mode,from,to,duration){
+    const starts=new Map(from.map(p=>[p.id,p]));
+    const items=to.map(end=>{
+      const start=starts.get(end.id)||poemLayout[end.id],source=sourceGlyphs[end.id];
+      const delay=mode==='forming'?source.line*.018+(end.kind==='tentacle'?(end.u||0)*.16:0):(13-source.line)*.018;
+      // Neighbouring letters travel in a shared current, rather than launching
+      // in alternating random directions and appearing to jitter past each other.
+      const drift=Math.sin((source.line+.5)*.75),swirl=drift*40+Math.sin(end.id*.37)*7;
+      const c1x=Math.max(32,Math.min(688,start.x+swirl));
+      const c1y=Math.max(60,Math.min(850,start.y-24+(start.y-450)*.06));
+      const c2x=Math.max(32,Math.min(688,end.x+drift*30));
+      const c2y=Math.max(60,Math.min(850,end.y-24));
+      return{start,end,delay,c1x,c1y,c2x,c2y};
+    });
+    return{mode,duration,items};
+  }
+  function transitionPoints(elapsed,plan,live=null){
+    const liveById=live?new Map(live.map(p=>[p.id,p])):null;
+    const moving=plan.mode==='forming',blend=moving?ease((elapsed-(plan.duration-1.2))/1.2):0;
+    return plan.items.map(({start,end,delay,c1x,c1y,c2x,c2y})=>{
+      const u=clamp((elapsed-delay)/(plan.duration-(moving?.42:.30))),progress=ease(u);
+      const q=1-progress;
+      const x=q*q*q*start.x+3*q*q*progress*c1x+3*q*progress*progress*c2x+progress**3*end.x;
+      const y=q*q*q*start.y+3*q*q*progress*c1y+3*q*progress*progress*c2y+progress**3*end.y;
+      const light=ease((u-.36)/.64);
+      const emission=moving?ease((u-.65)/.35):progress;
+      const point={...end,x,y,z:lerp(start.z||0,end.z||0,progress),size:lerp(start.size,end.size,progress),alpha:lerp(start.alpha,end.alpha,light),glow:lerp(start.glow||0,end.glow||0,emission),orientation:lerp(start.orientation||0,end.orientation||0,progress)};
+      if(liveById&&blend>0){
+        const current=liveById.get(end.id);
+        for(const key of ['x','y','z','size','alpha','orientation'])point[key]+=(current[key]-end[key])*blend;
+      }
+      return point;
+    }).sort((a,b)=>a.z-b.z);
+  }
+  function formingMotion(elapsed,duration=6.4){
+    // Integral of the quintic speed ramp: velocity is already continuous with
+    // swimming at the end of forming, instead of starting from a frozen pose.
+    const u=(elapsed-(duration-1.2))/1.2;
+    if(u<=0)return 0;if(u>=1)return .6+(elapsed-duration);
+    return 1.2*(u**6-3*u**5+2.5*u**4);
+  }
+  function scenePoints(t,cycles,angle,override=null){
+    const state=override||story,mode=state.mode;
+    if(mode==='reading')return poemLayout;
+    if(mode==='swimming')return collect(t,cycles,angle);
+    let plan=state.plan;
+    if(!plan){
+      const creature=collect(t,cycles,angle),forming=mode==='forming';
+      plan=createTransitionPlan(mode,state.from||(forming?poemLayout:creature),forming?creature:poemLayout,state.duration||(forming?6.4:4.8));
+    }
+    const live=mode==='forming'&&(state.elapsed||0)>plan.duration-1.2?collect(t,cycles,angle):null;
+    return transitionPoints(state.elapsed||0,plan,live);
+  }
+  function syncStory(){
+    const moving=story.mode==='forming'||story.mode==='returning',reading=story.mode==='reading';
+    $('morphPoem').hidden=!reading;$('readPoem').hidden=reading;$('readPoem').disabled=story.mode==='returning';$('replayPoem').hidden=story.mode!=='swimming';$('storyTrack').hidden=!moving;$('pause').hidden=reading;
+    $('storyStatus').textContent='';
+    canvas.setAttribute('aria-label',reading?'完整诗歌。点击让诗游起来，可观看每一个字符汇成水母。':'这首诗的全部字符组成的三维水母。可回到诗页阅读原文。');
+    for(const key of Object.keys(params))$(key).disabled=moving;
+    for(const id of ['applyText','fitCanvas','roundDome','reset'])$(id).disabled=moving;
+    syncPause();
+  }
+  function beginFormation(){
+    const from=scenePoints(time,phase,rotation);
+    const plan=createTransitionPlan('forming',from,collect(time,phase,rotation),6.4);
+    story={mode:'forming',elapsed:0,duration:6.4,from,plan,replay:false,wait:0};paused=false;
+    if(reducedMotion.matches){story.mode='swimming';story.from=null;paused=true;}
+    syncStory();render();
+  }
+  function returnToPoem(replay=false){
+    const from=scenePoints(time,phase,rotation);
+    const plan=createTransitionPlan('returning',from,poemLayout,4.8);
+    story={mode:'returning',elapsed:0,duration:4.8,from,plan,replay,wait:0};paused=false;
+    if(reducedMotion.matches){story.mode='reading';story.from=null;if(replay)beginFormation();else paused=true;}
+    syncStory();render();
+  }
+  function libraryMessage(text,error=false){for(const id of ['libraryStatus','workStatus']){$(id).textContent=text;$(id).classList.toggle('error',error);}}
+  function snapshotWork(){
+    return{format:'poem-jellyfish',version:1,poem:clone(poemLines),params:clone(params),appearance:clone(appearance),visualStyle:'text',view:clone(view),background:backgroundData?{data:backgroundData,name:backgroundName}:null,
+      animation:{mode:story.mode==='reading'?'reading':'swimming',time,phase,rotation,paused}};
+  }
+  function validateWork(value){
+    if(!value||value.format!=='poem-jellyfish'||value.version!==1||!poemValid(value.poem))throw new Error('作品文件格式或诗歌内容不完整。');
+    const result={format:'poem-jellyfish',version:1,poem:value.poem.map(s=>clean(s).join('')),params:clone(DEFAULT_PARAMS),appearance:textAppearance(value),visualStyle:'text',view:null,background:null};
+    for(const key of Object.keys(result.params)){const v=value.params?.[key];if(v!==undefined&&!Number.isFinite(v))throw new Error('作品参数无法读取。');if(Number.isFinite(v))result.params[key]=Math.max(+$(key).min,Math.min(+$(key).max,v));}
+    const v=retiredStyle(value)?null:value.view;if(v&&Number.isFinite(v.scale)&&v.scale>=.2&&v.scale<=1&&Number.isFinite(v.x)&&Math.abs(v.x)<=W&&Number.isFinite(v.y)&&Math.abs(v.y)<=H)result.view={scale:v.scale,x:v.x,y:v.y};
+    if(value.background){const data=value.background.data;if(typeof data!=='string'||data.length>8000000||!/^data:image\/(png|jpeg|webp);base64,/.test(data))throw new Error('作品中的背景图无法读取。');result.background={data,name:String(value.background.name||'背景图').slice(0,120)};}
+    const a=value.animation||{};result.animation={mode:a.mode==='swimming'?'swimming':'reading',time:Number.isFinite(a.time)?Math.max(0,Math.min(1e6,a.time)):.6,phase:Number.isFinite(a.phase)?Math.max(0,Math.min(1e6,a.phase)):.6/result.params.period,rotation:Number.isFinite(a.rotation)?Math.max(-1e6,Math.min(1e6,a.rotation)):0,paused:!!a.paused};
+    return result;
+  }
+  function validLibrary(value){
+    if(value===null)return{version:1,folders:[{id:'default',name:'我的水母'}],works:[],recovery:null};
+    if(value?.version!==1||!Array.isArray(value.folders)||!Array.isArray(value.works)||!value.folders.some(f=>f.id==='default'))throw new Error('作品库读取失败，已有数据未改动。');
+    const ids=new Set();for(const folder of value.folders){if(typeof folder.id!=='string'||ids.has(folder.id)||typeof folder.name!=='string'||!folder.name.trim()||folder.name.length>40)throw new Error('文件夹数据无法读取。');ids.add(folder.id);}
+    const works=new Set();for(const work of value.works){if(typeof work.id!=='string'||works.has(work.id)||!ids.has(work.folderId)||typeof work.title!=='string'||work.title.length>60||!Number.isFinite(work.createdAt))throw new Error('作品记录无法读取。');validateWork(work.snapshot);works.add(work.id);}
+    if(value.recovery)validateWork(value.recovery);return value;
+  }
+  function connectLibrary(){
+    return new Promise(resolve=>{
+      if(typeof indexedDB==='undefined'){resolve(null);return;}
+      let request;try{request=indexedDB.open(LIBRARY_KEY,1);}catch(e){resolve(null);return;}
+      request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('library'))request.result.createObjectStore('library');};
+      request.onsuccess=()=>resolve(request.result);request.onerror=()=>resolve(null);request.onblocked=()=>resolve(null);
+    });
+  }
+  function databaseAction(mode,value){
+    return new Promise((resolve,reject)=>{
+      const transaction=libraryDB.transaction('library',mode),store=transaction.objectStore('library'),request=store.get('catalog');let result;
+      request.onsuccess=()=>{
+        if(mode==='readonly'){result=request.result;return;}
+        try{const candidate=clone(validLibrary(request.result??null));value(candidate);validLibrary(candidate);store.put(candidate,'catalog');result=candidate;}
+        catch(error){try{transaction.abort();}catch(e){}reject(error);}
+      };
+      transaction.oncomplete=()=>resolve(result);transaction.onerror=()=>reject(new Error('浏览器未能保存作品，请下载作品文件备份。'));transaction.onabort=transaction.onerror;
+    });
+  }
+  function ensureLibrary(){
+    if(!libraryPromise)libraryPromise=(async()=>{
+      libraryDB=await connectLibrary();const stored=libraryDB?await databaseAction('readonly'):JSON.parse(localStorage.getItem(LIBRARY_KEY)||'null');
+      let catalog=validLibrary(stored??null),fallback=null;
+      if(libraryDB){try{fallback=localStorage.getItem(LIBRARY_KEY);}catch(e){}
+        if(fallback){const legacy=validLibrary(JSON.parse(fallback));catalog=await databaseAction('readwrite',next=>{
+          for(const folder of legacy.folders)if(!next.folders.some(f=>f.id===folder.id))next.folders.push(folder);
+          for(const work of legacy.works)if(!next.works.some(w=>w.id===work.id))next.works.push(work);
+          if(!next.recovery&&legacy.recovery)next.recovery=legacy.recovery;
+        });try{localStorage.removeItem(LIBRARY_KEY);}catch(e){}}
+      }
+      library=catalog;syncLibrary();return library;
+    })().catch(error=>{libraryPromise=null;throw error;});
+    return libraryPromise;
+  }
+  async function commitLibrary(update){
+    await ensureLibrary();let candidate;
+    if(libraryDB)candidate=await databaseAction('readwrite',update);
+    else{candidate=clone(validLibrary(JSON.parse(localStorage.getItem(LIBRARY_KEY)||'null')));update(candidate);validLibrary(candidate);try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(candidate));}catch(e){throw new Error('本机存储空间不足，请下载当前作品保存到电脑。');}}
+    library=candidate;syncLibrary();
+  }
+  async function libraryAction(action){
+    if(libraryBusy)return;libraryBusy=true;$('saveWork').disabled=true;$('createFolder').disabled=true;$('workGrid').inert=true;
+    try{return await action();}catch(error){libraryMessage(error.message||'操作未完成，请重试。',true);}
+    finally{libraryBusy=false;$('saveWork').disabled=false;$('createFolder').disabled=false;$('workGrid').inert=false;}
+  }
+  function newId(prefix){return`${prefix}-${Date.now().toString(36)}-${(++idSequence).toString(36)}-${Math.random().toString(36).slice(2,8)}`;}
+  function defaultTitle(){return`${poemLines[0].slice(0,12)} · 文字`;}
+  function folderOptions(select,all=false){
+    const previous=select.value;select.replaceChildren();
+    if(all){const option=document.createElement('option');option.value='all';option.textContent='全部作品';select.append(option);}
+    for(const folder of library.folders){const option=document.createElement('option');option.value=folder.id;option.textContent=folder.name;select.append(option);}
+    select.value=all?(previous==='all'||library.folders.some(f=>f.id===previous)?previous:'all'):library.folders.some(f=>f.id===selectedFolder)?selectedFolder:'default';
+  }
+  function syncLibrary(){
+    if(!library)return;
+    if(!library.folders.some(f=>f.id===selectedFolder))selectedFolder='default';
+    folderOptions($('saveFolder'));folderOptions($('libraryFolder'),true);$('openLibrary').textContent=`作品库 · ${library.works.length}`;$('recoverDraft').hidden=!library.recovery;
+    if(!$('workTitle').value)$('workTitle').value=defaultTitle();renderLibrary();
+  }
+  function downloadWork(snapshot,title){
+    const payload={...validateWork(snapshot),title},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download=`${String(title||'我的水母').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,80)}.jellyfish.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  async function prepareWork(snapshot){const data=validateWork(snapshot),image=data.background?await loadImage(data.background.data):null;return{data,image};}
+  function installWork(prepared,title){
+    const {data,image}=prepared;clearTimeout(tintTimer);tintTimer=0;backgroundVersion++;uploadSequence++;
+    params=clone(data.params);appearance=clone(data.appearance);poemLines=clone(data.poem);
+    backgroundImage=image;backgroundData=data.background?.data||'';backgroundName=data.background?.name||'';
+    try{if(backgroundData)localStorage.setItem(BACKGROUND_KEY,JSON.stringify({data:backgroundData,name:backgroundName}));else localStorage.removeItem(BACKGROUND_KEY);}catch(e){appearanceMessage('作品已打开，但当前背景未能自动保存；可从作品库再次打开。',true);}
+    const a=data.animation;time=a.time;phase=a.phase;rotation=a.rotation;paused=reducedMotion.matches||a.paused;story={mode:a.mode,elapsed:0,duration:6.4,from:null,replay:false,wait:0};
+    view=data.view?clone(data.view):initialView();syncAppearance();syncView();rebuildText();syncControls();syncText();syncStory();protectCanvas();persist();render();
+    $('workTitle').value=title||defaultTitle();$('uploadBackground').disabled=false;
+  }
+  async function openWork(work){
+    await window.jellyfish.backgroundReady;const prepared=await prepareWork(work.snapshot),previous=snapshotWork();
+    await commitLibrary(next=>{next.recovery=previous;});selectedFolder=work.folderId;installWork(prepared,work.title);syncLibrary();$('libraryDialog').close();libraryMessage(`已打开「${work.title}」。当前草稿可在作品库找回。`);
+  }
+  function renderLibrary(){
+    if(!library)return;const grid=$('workGrid');grid.replaceChildren();
+    const filter=$('libraryFolder').value||'all',works=library.works.filter(work=>filter==='all'||work.folderId===filter).slice().sort((a,b)=>b.createdAt-a.createdAt);
+    if(!works.length){const empty=document.createElement('p');empty.className='work-empty';empty.textContent='这里还没有水母。调整好画面后，点击「存为新水母」。';grid.append(empty);}
+    for(const work of works){
+      const card=document.createElement('article');card.className='work-card';
+      if(!retiredStyle(work.snapshot)&&typeof work.thumbnail==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(work.thumbnail)){const image=document.createElement('img');image.src=work.thumbnail;image.alt=`${work.title}的预览`;card.append(image);}
+      const title=document.createElement('input');title.type='text';title.className='field';title.maxLength=60;title.value=work.title;title.setAttribute('aria-label','修改作品名称');
+      title.onchange=()=>libraryAction(async()=>{const name=title.value.trim().slice(0,60);if(!name){title.value=work.title;return;}await commitLibrary(next=>{next.works.find(w=>w.id===work.id).title=name;});libraryMessage('作品名称已更新。');});card.append(title);
+      const meta=document.createElement('p');meta.className='work-meta';meta.textContent=`文字水母 · ${new Date(work.createdAt).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}`;card.append(meta);
+      const destination=document.createElement('select');destination.className='field';destination.setAttribute('aria-label','移动作品到文件夹');for(const folder of library.folders){const option=document.createElement('option');option.value=folder.id;option.textContent=folder.name;destination.append(option);}destination.value=work.folderId;
+      destination.onchange=()=>libraryAction(async()=>{const id=destination.value;await commitLibrary(next=>{next.works.find(w=>w.id===work.id).folderId=id;});libraryMessage('作品已移动。');});card.append(destination);
+      const actions=document.createElement('div');actions.className='work-actions';
+      const button=(label,action)=>{const node=document.createElement('button');node.className='tool';node.textContent=label;node.onclick=action;actions.append(node);return node;};
+      button('打开',()=>libraryAction(()=>openWork(work)));button('下载',()=>downloadWork(work.snapshot,work.title));
+      let armed=0;const remove=button('删除',()=>{if(Date.now()-armed>4000){armed=Date.now();remove.textContent='再点删除';return;}return libraryAction(async()=>{await commitLibrary(next=>{next.works=next.works.filter(w=>w.id!==work.id);});libraryMessage(`已删除「${work.title}」。`);});});
+      card.append(actions);grid.append(card);
+    }
+  }
+  async function saveCurrentWork(){
+    await window.jellyfish.backgroundReady;await ensureLibrary();clearTimeout(tintTimer);tintTimer=0;refreshGlyphs();
+    const snapshot=snapshotWork(),title=($('workTitle').value.trim()||defaultTitle()).slice(0,60),folderId=library.folders.some(f=>f.id===$('saveFolder').value)?$('saveFolder').value:'default';
+    const thumb=document.createElement('canvas');thumb.width=180;thumb.height=250;paint(thumb.getContext('2d'),180,250,time,phase,rotation,true,{mode:'swimming'});
+    const work={id:newId('work'),folderId,title,createdAt:Date.now(),thumbnail:thumb.toDataURL('image/webp',.8),snapshot};
+    await commitLibrary(next=>{next.works.push(work);});selectedFolder=folderId;syncLibrary();persist();libraryMessage(`已新增「${title}」，保存在「${library.folders.find(f=>f.id===folderId).name}」。`);
+  }
+  function loadImage(source){
+    return new Promise((resolve,reject)=>{
+      const image=new Image();image.decoding='async';
+      image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('image-decode'));
+      image.src=source;
+    });
+  }
+  async function restoreBackground(){
+    const version=backgroundVersion;
+    try{
+      const record=JSON.parse(localStorage.getItem(BACKGROUND_KEY)||'null');
+      if(!record)return;
+      if(typeof record.data!=='string'||record.data.length>8000000||!/^data:image\/(png|jpeg|webp);base64,/.test(record.data))throw new Error('invalid-background');
+      const image=await loadImage(record.data);
+      if(version!==backgroundVersion)return;
+      backgroundImage=image;backgroundData=record.data;backgroundName=typeof record.name==='string'?record.name.slice(0,120):'背景图';
+      syncAppearance();render();
+    }catch(e){if(version===backgroundVersion)appearanceMessage('已保存的背景图无法读取，请重新选择。',true);}
+  }
+  function clearBackground(){
+    backgroundVersion++;uploadSequence++;backgroundImage=null;backgroundData='';backgroundName='';
+    $('uploadBackground').disabled=false;
+    try{localStorage.removeItem(BACKGROUND_KEY);}catch(e){appearanceMessage('背景已移除，但浏览器未能保存这个改动。',true);}
+    syncAppearance();
+  }
+  function cropGeometry(session){
+    const width=session.image.naturalWidth||session.image.width,height=session.image.naturalHeight||session.image.height;
+    const scale=Math.max(W/width,H/height)*session.zoom;
+    return{width,height,scale,limitX:Math.max(0,(width*scale-W)/2),limitY:Math.max(0,(height*scale-H)/2)};
+  }
+  function constrainCrop(){
+    if(!cropSession)return;
+    const g=cropGeometry(cropSession);
+    cropSession.x=Math.max(-g.limitX,Math.min(g.limitX,cropSession.x));cropSession.y=Math.max(-g.limitY,Math.min(g.limitY,cropSession.y));
+  }
+  function cropRect(session){
+    const g=cropGeometry(session),width=W/g.scale,height=H/g.scale;
+    return{x:Math.max(0,Math.min(g.width-width,(g.width-width)/2-session.x/g.scale)),y:Math.max(0,Math.min(g.height-height,(g.height-height)/2-session.y/g.scale)),width,height};
+  }
+  function drawCrop(target,width,height,session,guides=false){
+    const rect=cropRect(session);
+    target.setTransform(width/W,0,0,height/H,0,0);target.clearRect(0,0,W,H);
+    if(guides){target.fillStyle=color.bottom;target.fillRect(0,0,W,H);}
+    target.drawImage(session.image,rect.x,rect.y,rect.width,rect.height,0,0,W,H);
+    if(guides){
+      target.strokeStyle='rgba(232,245,255,.24)';target.lineWidth=1;
+      target.beginPath();for(const fraction of [1/3,2/3]){target.moveTo(W*fraction,0);target.lineTo(W*fraction,H);target.moveTo(0,H*fraction);target.lineTo(W,H*fraction);}target.stroke();
+    }
+  }
+  function renderCrop(){
+    if(!cropSession)return;
+    const preview=$('cropCanvas');drawCrop(preview.getContext('2d'),preview.width,preview.height,cropSession,true);
+    $('cropZoom').value=cropSession.zoom;$('cropZoomValue').textContent=`${Math.round(cropSession.zoom*100)}%`;syncJellyControls();
+    $('cropZoom').style.setProperty('--fill',`${(cropSession.zoom-1)/2*100}%`);
+  }
+  function setCropZoom(value){
+    if(!cropSession||$('cropApply').disabled)return;
+    const zoom=Math.max(1,Math.min(3,value)),ratio=zoom/cropSession.zoom;
+    cropSession.x*=ratio;cropSession.y*=ratio;cropSession.zoom=zoom;constrainCrop();renderCrop();
+  }
+  function openCrop(image,name){
+    cropSession={image,name,zoom:1,x:0,y:0};cropDrag=null;
+    $('cropStatus').textContent='';$('cropApply').disabled=false;$('cropReset').disabled=false;$('cropZoom').disabled=false;$('cropApply').textContent='应用背景';
+    $('cropDialog').showModal();renderCrop();$('cropCanvas').focus();
+  }
+  async function chooseBackground(file){
+    if(!file)return;
+    if(!/^image\/(jpeg|png|webp|avif)$/i.test(file.type)){appearanceMessage('请选择 JPG、PNG、WebP 或 AVIF 图片。',true);return;}
+    if(file.size>20*1024*1024){appearanceMessage('请选择 20 MB 以内的图片。',true);return;}
+    const sequence=++uploadSequence,version=backgroundVersion;
+    let source;
+    $('uploadBackground').disabled=true;appearanceMessage('正在读取图片…');
+    try{
+      source=URL.createObjectURL(file);const image=await loadImage(source);
+      if(sequence!==uploadSequence||version!==backgroundVersion)return;
+      if(!(image.naturalWidth||image.width)||!(image.naturalHeight||image.height))throw new Error('empty-image');
+      appearanceMessage('');openCrop(image,String(file.name||'背景图').slice(0,120));
+    }catch(e){if(sequence===uploadSequence)appearanceMessage('这张图片无法读取，请换一张图片。',true);}
+    finally{if(source)URL.revokeObjectURL(source);if(sequence===uploadSequence)$('uploadBackground').disabled=false;}
+  }
+  async function applyCrop(){
+    const selection=cropSession;if(!selection||$('cropApply').disabled)return;
+    $('cropApply').disabled=true;$('cropReset').disabled=true;$('cropZoom').disabled=true;$('cropApply').textContent='应用中…';$('cropStatus').textContent='';
+    try{
+      const output=document.createElement('canvas');output.width=W;output.height=H;
+      drawCrop(output.getContext('2d'),W,H,selection);
+      // Store just the portrait crop, keeping the large original out of browser
+      // storage. WebP preserves transparency and falls back to PNG if needed.
+      const data=output.toDataURL('image/webp',.92),image=await loadImage(data);
+      if(cropSession!==selection)return;
+      backgroundVersion++;backgroundImage=image;backgroundData=data;backgroundName=selection.name;
+      let stored=true;try{localStorage.setItem(BACKGROUND_KEY,JSON.stringify({data,name:backgroundName}));}catch(e){stored=false;}
+      syncAppearance();persist();render();$('cropDialog').close();
+      appearanceMessage(stored?'背景已应用，裁剪结果已保存在本机。':'背景已应用，但浏览器未能保存；刷新后需重新选择图片。',!stored);
+    }catch(e){if(cropSession===selection)$('cropStatus').textContent='图片处理失败，请重试或换一张图片。';}
+    finally{if(!cropSession||cropSession===selection){$('cropApply').disabled=false;$('cropReset').disabled=false;$('cropZoom').disabled=false;$('cropApply').textContent='应用背景';}}
+  }
+  function advance(dt){
+    if(paused||document.hidden||cropSession||$('libraryDialog').open)return;
+    let remaining=Math.max(0,dt),changed=false;
+    // Carry the unused part of a frame across state boundaries. Dropping this
+    // remainder creates a one-frame hesitation when forming hands off to motion.
+    for(let guard=0;guard<5&&remaining>1e-9&&!paused;guard++){
+      if(story.mode==='reading'){
+        if(story.wait<=0)break;
+        const step=Math.min(story.wait,remaining);story.wait-=step;remaining-=step;
+        if(story.wait<1e-9){story.wait=0;beginFormation();}
+      }else if(story.mode==='swimming'){
+        time+=remaining;phase+=remaining/params.period;rotation+=remaining*params.rotationSpeed*Math.PI/180;remaining=0;changed=true;
+      }else{
+        const previousElapsed=story.elapsed,step=Math.min(remaining,story.duration-story.elapsed);
+        story.elapsed+=step;remaining-=step;changed=true;
+        if(story.mode==='forming'){
+          const motion=formingMotion(story.elapsed,story.duration)-formingMotion(previousElapsed,story.duration);
+          time+=motion;phase+=motion/params.period;rotation+=motion*params.rotationSpeed*Math.PI/180;
+        }
+        if(story.elapsed>=story.duration-1e-9){
+          const replay=story.replay,mode=story.mode==='forming'?'swimming':'reading';
+          story={mode,elapsed:0,duration:6.4,from:null,replay:false,wait:mode==='reading'&&replay?.9:0};
+          syncStory();
+        }
+      }
+    }
+    if(changed)render();
+  }
+  $('morphPoem').onclick=beginFormation;
+  $('readPoem').onclick=()=>returnToPoem(false);
+  $('replayPoem').onclick=()=>returnToPoem(true);
+  function paintBackground(target){
+    const bg=target.createLinearGradient(0,0,W*.25,H);bg.addColorStop(0,color.top);bg.addColorStop(1,color.bottom);target.fillStyle=bg;target.fillRect(0,0,W,H);
+    if(backgroundImage){
+      target.drawImage(backgroundImage,0,0,W,H);
+      if(appearance.imageShade){target.fillStyle=`rgba(0,0,0,${appearance.imageShade/100})`;target.fillRect(0,0,W,H);}
+    }
+  }
+  function paint(target,width,height,t,cycles,angle,background=true,override=null){
+    target.setTransform(width/W,0,0,height/H,0,0);
+    if(background)paintBackground(target);else target.clearRect(0,0,W,H);
+    const points=scenePoints(t,cycles,angle,override);
+    target.imageSmoothingEnabled=true;target.imageSmoothingQuality='low';
+    target.save();target.globalCompositeOperation='lighter';
+    for(const p of points){
+      if(!p.glow)continue;
+      target.globalAlpha=.24*p.glow*Math.pow(p.alpha,1.35);
+      target.save();target.translate(p.x,p.y);target.rotate(p.orientation);
+      target.drawImage(glowSprite(p.char),-p.size,-p.size*1.125,p.size*2,p.size*2.25);target.restore();
+    }
+    target.restore();
+    for(const p of points){
+      target.globalAlpha=p.alpha;
+      target.save();target.translate(p.x,p.y);target.rotate(p.orientation);
+      target.drawImage(glyphSprite(p.char),-p.size*.75,-p.size*.875,p.size*1.5,p.size*1.75);target.restore();
+    }
+    target.shadowBlur=0;target.globalAlpha=1;renderCount++;
+  }
+
+  // HorizontalJelly silhouette from the user's dolphin collage poem project.
+  // Native range inputs retain keyboard semantics and touch/pointer handling.
+  const jellyControls=new Map();
+  function jellyMarkup(value,min,max,motion=0){
+    const r=Math.max(0,Math.min(1,(Number(value)-Number(min))/(Number(max)-Number(min))||0));
+    let threads='';
+    // Three slender trailing tentacles and two shorter oral arms. Each has
+    // its own resting length; short arms reach their limit early in the drag.
+    for(let i=0;i<5;i++){
+      const short=i===1||i===3,root=[16,23,30,37,44][i];
+      const length=short?34+32*Math.min(1,r/.40):[.94,0,1,0,.76][i]*(44+r*158);
+      let d='';
+      for(let j=0;j<=28;j++){
+        const u=j/28,envelope=u*u*(3-2*u),amplitude=short?3.6:7.4;
+        const wave=Math.sin(u*Math.PI*(short?1.35:1.8)+i*.86)-Math.sin(i*.86);
+        const y=root+envelope*wave*amplitude+motion*2.4*Math.sin(u*Math.PI)*Math.cos(i*.8-u*2);
+        d+=(j?' L':'M')+(56+length*u).toFixed(2)+' '+y.toFixed(2);
+      }
+      threads+='<path class="jelly-thread '+(short?'jelly-arm':'jelly-fine')+'" d="'+d+'"/>';
+    }
+    return '<svg viewBox="0 0 280 60" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><g>'+threads+'</g><path class="jelly-cap" d="M61 11C36 2 10 13 10 30S36 58 61 49C57 44 61 39 58 35C56 31 61 27 58 23C56 19 59 15 61 11Z"/><path class="jelly-rib" d="M20 30C23 17 39 11 53 14M20 30C24 43 40 50 53 46"/></svg>';
+  }
+  let jellyMotionFrame=0;
+  function stirJelly(input,bubbles=false){
+    const display=jellyControls.get(input);if(!display||reducedMotion.matches)return;
+    const now=Date.now();display.motionUntil=now+1400;
+    if(bubbles&&now-(display.lastBubble||0)>170&&display.bubbles.length<5){
+      display.lastBubble=now;const bubble=document.createElement('span');bubble.className='jelly-bubble';bubble.setAttribute('aria-hidden','true');
+      const r=Math.max(0,Math.min(1,(+input.value- +input.min)/(+input.max- +input.min)));
+      bubble.style.setProperty('--bubble-left',`${31+r*59+Math.random()*4}%`);bubble.style.setProperty('--bubble-top',`${20+Math.random()*20}px`);bubble.style.setProperty('--bubble-size',`${2.5+Math.random()*2}px`);bubble.style.setProperty('--bubble-drift',`${-5+Math.random()*10}px`);
+      display.wrapper.append(bubble);display.bubbles.push(bubble);
+      setTimeout(()=>{bubble.remove?.();display.bubbles=display.bubbles.filter(b=>b!==bubble);},1050);
+    }
+    if(!jellyMotionFrame)jellyMotionFrame=requestAnimationFrame(tickJellyMotion);
+  }
+  function tickJellyMotion(){
+    jellyMotionFrame=0;syncJellyControls();
+    if(!document.hidden&&Array.from(jellyControls.values()).some(d=>d.motionUntil>Date.now()))jellyMotionFrame=requestAnimationFrame(tickJellyMotion);
+  }
+  function resetJellyMotion(){
+    for(const display of jellyControls.values()){display.motionUntil=0;for(const bubble of display.bubbles)bubble.remove?.();display.bubbles=[];}
+  }
+  function mountJellyControls(){
+    if(!document.querySelectorAll)return;
+    for(const input of document.querySelectorAll('input[type="range"]')){
+      const wrapper=document.createElement('span'),art=document.createElement('span');wrapper.className='jelly-slider';art.setAttribute('aria-hidden','true');input.before(wrapper);wrapper.append(art,input);jellyControls.set(input,{art,wrapper,value:null,motion:0,motionUntil:0,bubbles:[],lastBubble:0});
+      let drag=null;
+      input.addEventListener('pointerdown',e=>{
+        if(input.disabled||e.button!==0||e.isPrimary===false)return;
+        e.preventDefault();input.focus();drag={id:e.pointerId,x:e.clientX,value:+input.value};input.setPointerCapture(e.pointerId);
+      });
+      input.addEventListener('pointermove',e=>{
+        if(!drag||drag.id!==e.pointerId)return;
+        const min=+input.min,max=+input.max,step=+input.step||1,raw=drag.value+(e.clientX-drag.x)/input.getBoundingClientRect().width*(max-min);
+        input.value=String(Math.max(min,Math.min(max,min+Math.round((raw-min)/step)*step)));
+        input.dispatchEvent(new Event('input',{bubbles:true}));stirJelly(input,true);syncJellyControls();
+      });
+      const finish=e=>{if(!drag||drag.id!==e.pointerId)return;drag=null;if(input.hasPointerCapture(e.pointerId))input.releasePointerCapture(e.pointerId);input.dispatchEvent(new Event('change',{bubbles:true}));};
+      for(const name of ['pointerup','pointercancel','lostpointercapture'])input.addEventListener(name,finish);
+    }
+    document.addEventListener('input',e=>{if(jellyControls.has(e.target))syncJellyControls();});
+    syncJellyControls();
+  }
+  function syncJellyControls(){
+    for(const [input,display] of jellyControls){
+      const remaining=display.motionUntil-Date.now(),motion=reducedMotion.matches?0:Math.sin(Date.now()*.004)*Math.max(0,Math.min(1,remaining/650));
+      if(display.value===input.value&&display.motion===motion)continue;
+      display.value=input.value;display.motion=motion;display.art.innerHTML=jellyMarkup(input.value,input.min,input.max,motion);
+    }
+  }
+
+  function render(){syncJellyControls();paint(ctx,canvas.width,canvas.height,time,phase,rotation);$('storyProgress').style.setProperty('transform',`scaleX(${clamp(story.elapsed/story.duration)})`);}
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);render();}
+  function animate(now){
+    const dt=last?Math.min((now-last)/1000,.05):0;last=now;
+    advance(dt);
+    frame=requestAnimationFrame(animate);
+  }
+  function syncPause(){ $('pause').disabled=story.mode==='reading';$('pauseLabel').textContent=paused?'继续':'暂停';$('pause').setAttribute('aria-label',paused?'继续动画':'暂停动画');$('pause').setAttribute('aria-pressed',String(paused));$('pauseIcon').innerHTML=paused?'<path d="m7 4 9 6-9 6Z"/>':'<path d="M7 4v12M13 4v12"/>'; }
+  $('pause').onclick=()=>{paused=!paused;syncPause();};
+  document.addEventListener('visibilitychange',()=>{last=0;});
+  $('saveWork').onclick=()=>libraryAction(saveCurrentWork);
+  $('saveFolder').addEventListener('change',e=>{selectedFolder=e.target.value;persist();});
+  $('openLibrary').onclick=async()=>{$('libraryDialog').showModal();if(!library)libraryMessage('正在读取作品库…');try{await ensureLibrary();libraryMessage('');}catch(e){libraryMessage(e.message,true);}};
+  $('closeLibrary').onclick=()=>$('libraryDialog').close();
+  $('libraryDialog').addEventListener('close',()=>$('openLibrary').focus());
+  $('libraryFolder').addEventListener('change',renderLibrary);
+  $('createFolder').onclick=()=>libraryAction(async()=>{
+    await ensureLibrary();const name=$('newFolderName').value.trim().slice(0,40);if(!name){libraryMessage('先填写文件夹名称。',true);return;}
+    let folder=library.folders.find(f=>f.name===name);if(!folder){folder={id:newId('folder'),name};await commitLibrary(next=>{next.folders.push(folder);});}
+    selectedFolder=folder.id;$('newFolderName').value='';syncLibrary();$('libraryFolder').value=folder.id;renderLibrary();persist();libraryMessage(`已选择文件夹「${name}」。`);
+  });
+  $('newFolderName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('createFolder').click();}});
+  $('downloadCurrentWork').onclick=()=>downloadWork(snapshotWork(),$('workTitle').value||defaultTitle());
+  $('importWork').onclick=()=>$('workFile').click();
+  $('workFile').addEventListener('change',e=>{
+    const file=e.target.files?.[0];e.target.value='';if(!file)return;
+    return libraryAction(async()=>{
+      if(file.size>12*1024*1024)throw new Error('请选择 12 MB 以内的水母作品文件。');
+      let data;try{data=JSON.parse(await file.text());}catch(error){throw new Error('请选择下载过的 .jellyfish.json 作品文件。');}
+      const prepared=await prepareWork(data);await ensureLibrary();await window.jellyfish.backgroundReady;
+      const title=String(data.title||file.name.replace(/\.jellyfish\.json$|\.json$/i,'')).trim().slice(0,60)||'导入的水母',previous=snapshotWork();
+      const work={id:newId('work'),folderId:selectedFolder,title,createdAt:Date.now(),thumbnail:'',snapshot:prepared.data};
+      await commitLibrary(next=>{next.recovery=previous;next.works.push(work);});installWork(prepared,title);libraryMessage(`已导入「${title}」。`);
+    });
+  });
+  $('recoverDraft').onclick=()=>libraryAction(async()=>{
+    await ensureLibrary();if(!library.recovery)return;const prepared=await prepareWork(library.recovery),previous=snapshotWork();
+    await commitLibrary(next=>{next.recovery=previous;});installWork(prepared,'找回的草稿');$('libraryDialog').close();libraryMessage('上次打开作品前的草稿已恢复。');
+  });
+  for(const key of ['backgroundTop','backgroundBottom','textColor']){
+    $(key).addEventListener('input',e=>setAppearanceColor(key,e.target.value));
+    const commit=value=>{setAppearanceColor(key,value);if(key==='textColor'&&hexColor(value)){clearTimeout(tintTimer);tintTimer=0;refreshGlyphs();render();}};
+    $(key).addEventListener('change',e=>commit(e.target.value));
+    $(`${key}Hex`).addEventListener('change',e=>commit(e.target.value));
+    $(`${key}Hex`).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commit(e.target.value);}});
+  }
+  $('imageShade').addEventListener('input',e=>{appearance.imageShade=Math.max(0,Math.min(85,+e.target.value));syncAppearance();persist();render();});
+  $('uploadBackground').onclick=()=>$('backgroundFile').click();
+  $('backgroundFile').addEventListener('change',e=>{const file=e.target.files?.[0];e.target.value='';return chooseBackground(file);});
+  $('removeBackground').onclick=()=>{clearBackground();appearanceMessage('已移除背景图，恢复颜色背景。');render();};
+  const cropCanvas=$('cropCanvas');
+  $('cropCancel').onclick=()=>$('cropDialog').close();
+  $('cropApply').onclick=applyCrop;
+  $('cropDialog').addEventListener('close',()=>{cropSession=null;cropDrag=null;$('uploadBackground').focus();});
+  $('cropReset').onclick=()=>{if(cropSession){cropSession.zoom=1;cropSession.x=0;cropSession.y=0;renderCrop();}};
+  $('cropZoom').addEventListener('input',e=>setCropZoom(+e.target.value));
+  cropCanvas.addEventListener('pointerdown',e=>{
+    if(!cropSession||$('cropApply').disabled||e.button!==0||e.isPrimary===false)return;
+    e.preventDefault();cropDrag={id:e.pointerId,x:e.clientX,y:e.clientY};cropCanvas.setPointerCapture(e.pointerId);
+  });
+  cropCanvas.addEventListener('pointermove',e=>{
+    if(!cropSession||$('cropApply').disabled||!cropDrag||cropDrag.id!==e.pointerId)return;
+    const rect=cropCanvas.getBoundingClientRect();
+    cropSession.x+=(e.clientX-cropDrag.x)*W/rect.width;cropSession.y+=(e.clientY-cropDrag.y)*H/rect.height;
+    cropDrag.x=e.clientX;cropDrag.y=e.clientY;constrainCrop();renderCrop();
+  });
+  const endCropDrag=e=>{if(cropDrag?.id===e.pointerId){cropDrag=null;if(cropCanvas.hasPointerCapture(e.pointerId))cropCanvas.releasePointerCapture(e.pointerId);}};
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])cropCanvas.addEventListener(name,endCropDrag);
+  cropCanvas.addEventListener('wheel',e=>{if(cropSession&&!$('cropApply').disabled){e.preventDefault();setCropZoom(cropSession.zoom*Math.exp(-e.deltaY*.0012));}},{passive:false});
+  cropCanvas.addEventListener('keydown',e=>{
+    if(!cropSession||$('cropApply').disabled)return;
+    const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(direction){e.preventDefault();cropSession.x+=direction[0]*(e.shiftKey?40:10);cropSession.y+=direction[1]*(e.shiftKey?40:10);constrainCrop();renderCrop();}
+  });
+  for(const key of Object.keys(params))$(key).addEventListener('input',e=>{params[key]=+e.target.value;if(key==='poemFont')layoutPoem(poemLines.map((_,i)=>sourceGlyphs.filter(p=>p.line===i)));syncControls();persist();render();});
+  for(const key of ['domeWidth','domeHeight','tentacleLength','surge','domeFont','tentacleFont'])$(key).addEventListener('change',protectCanvas);
+  $('fitCanvas').onclick=()=>{fitView();persist();render();};
+  $('roundDome').onclick=()=>{params.domeHeight=Math.round(params.domeWidth*2/3);syncControls();protectCanvas();persist();render();};
+  $('applyText').onclick=()=>{
+    const next=$('poemText').value.trim().split(/\r?\n/).filter(s=>s.trim()).map(s=>clean(s).join(''));
+    if(!poemValid(next)){$('poemText').setAttribute('aria-invalid','true');message('请保留 14 行，每行 1–32 字符；全诗最多 320 字符，前 4 行至少共 12 字符。',true);return;}
+    poemLines=next;story={mode:'reading',elapsed:0,duration:6.4,from:null,replay:false,wait:0};
+    $('poemText').setAttribute('aria-invalid','false');rebuildText();syncText();protectCanvas();syncStory();persist();render();message('已应用。读完后，让这首诗游起来。');
+  };
+  $('reset').onclick=()=>{
+    resetJellyMotion();
+    clearTimeout(tintTimer);tintTimer=0;params=clone(DEFAULT_PARAMS);appearance=clone(DEFAULT_APPEARANCE);poemLines=clone(DEFAULT_POEM);
+    clearBackground();time=.6;phase=.6/params.period;rotation=0;story={mode:'reading',elapsed:0,duration:6.4,from:null,replay:false,wait:0};paused=reducedMotion.matches;
+    view=initialView();syncView();rebuildText();syncControls();syncText();syncStory();persist();render();$('workTitle').value=defaultTitle();message('已恢复原诗、默认参数、配色与视图。');appearanceMessage('当前画面已恢复默认，作品库中的水母继续保留。');
+  };
+  $('export').onclick=()=>{
+    const image=document.createElement('canvas');image.width=W;image.height=H;paint(image.getContext('2d'),W,H,time,phase,rotation);
+    image.toBlob(blob=>{if(!blob){message('图片生成失败，请重试。',true);return;}const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='一条河-诗歌水母-720x1000.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');
+  };
+  window.addEventListener('resize',resize);
+  // Read-only inspection hooks for reproducible animation and character-count QA.
+  window.jellyfish={getState:()=>({params:clone(params),appearance:clone(appearance),visualStyle:'text',background:{enabled:!!backgroundImage,name:backgroundName},poem:clone(poemLines),story:{mode:story.mode,elapsed:story.elapsed,duration:story.duration,wait:story.wait},view:clone(view),paused,time,phase,rotation,fitScale,renderCount,counts:{total:sourceGlyphs.length,dome:domePoints.length,tentacles:strands.filter(s=>!s.arm).map(s=>s.chars.length),arms:strands.filter(s=>s.arm).map(s=>s.chars.length)},strands:strands.map(s=>({phrase:s.phrase,text:s.chars.join(''),copies:s.copies,arm:s.arm}))}),snapshot:(seconds=0)=>{if(paused){time=seconds;phase=seconds/params.period;rotation=seconds*params.rotationSpeed*Math.PI/180;render();}}};
+  window.jellyfish.getLibrary=()=>library?clone({folders:library.folders,works:library.works.map(work=>({id:work.id,folderId:work.folderId,title:work.title,visualStyle:'text',createdAt:work.createdAt})),hasRecovery:!!library.recovery}):null;
+  window.jellyfish.sample=seconds=>collect(seconds,seconds/params.period,seconds*params.rotationSpeed*Math.PI/180);
+  window.jellyfish.frameAt=seconds=>{const c=document.createElement('canvas');c.width=W;c.height=H;paint(c.getContext('2d'),W,H,seconds,seconds/params.period,seconds*params.rotationSpeed*Math.PI/180,true,{mode:'swimming'});return c.toDataURL('image/png');};
+  function storySampleSpec(seconds,mode){
+    const duration=mode==='returning'?4.8:6.4;
+    const motion=mode==='forming'?formingMotion(Math.min(seconds,duration),duration):mode==='swimming'?.6+seconds:0;
+    const t=.6+motion,cycles=t/params.period,angle=motion*params.rotationSpeed*Math.PI/180;
+    const override={mode,elapsed:seconds,duration};
+    if(mode==='forming'||mode==='returning'){
+      const initial=collect(.6,.6/params.period,0);
+      override.plan=createTransitionPlan(mode,mode==='forming'?poemLayout:initial,mode==='forming'?initial:poemLayout,duration);
+    }
+    return{t,cycles,angle,override};
+  }
+  window.jellyfish.sampleStory=(seconds=0,mode='forming')=>{const s=storySampleSpec(seconds,mode);return scenePoints(s.t,s.cycles,s.angle,s.override);};
+  window.jellyfish.storyFrameAt=(seconds=0,mode='forming')=>{const c=document.createElement('canvas');c.width=W;c.height=H;const s=storySampleSpec(seconds,mode);paint(c.getContext('2d'),W,H,s.t,s.cycles,s.angle,true,s.override);return c.toDataURL('image/png');};
+  const storedView=retiredStyle(saved)?null:saved?.view;
+  view=storedView&&Number.isFinite(storedView.scale)&&storedView.scale>=.2&&storedView.scale<=1&&Number.isFinite(storedView.x)&&Math.abs(storedView.x)<=W&&Number.isFinite(storedView.y)&&Math.abs(storedView.y)<=H?{scale:storedView.scale,x:storedView.x,y:storedView.y}:initialView();
+  mountJellyControls();syncAppearance();syncView();rebuildText();syncControls();syncText();syncStory();resize();protectCanvas();$('workTitle').value=defaultTitle();frame=requestAnimationFrame(animate);
+  window.jellyfish.backgroundReady=restoreBackground();
+  window.jellyfish.libraryReady=ensureLibrary().then(()=>undefined).catch(error=>libraryMessage(error.message,true));
+  if(!storageOK)message('本机存储不可用；当前页面仍可正常使用。');
+})();
+</script>
+</body>
+</html>
